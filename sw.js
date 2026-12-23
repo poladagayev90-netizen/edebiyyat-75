@@ -1,13 +1,14 @@
-const CACHE_NAME = "adu75-v9";
+const CACHE_NAME = "adu75-v10";
 const PRECACHE = [
   "./",
   "./index.html",
-  "./app.css?v=9",
-  "./app.js?v=9",
-  "./manifest.webmanifest",
-  "./icons/icon-192.png",
-  "./icons/icon-512.png",
-  "./icons/apple-touch-icon.png",
+  "./app.css?v=10",
+  "./app.js?v=10",
+  "./manifest.webmanifest?v=10",
+  "./icons/aul-logo.svg",
+  "./icons/icon-192.png?v=10",
+  "./icons/icon-512.png?v=10",
+  "./icons/apple-touch-icon.png?v=10",
   "./data/index.json",
   "./data/free.json",
   "./data/locked.bin",

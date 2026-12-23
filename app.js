@@ -805,9 +805,36 @@
     state.deferredPrompt = e;
   });
 
+  function startSnow() {
+    const $snow = document.getElementById("snow-layer");
+    if (!$snow || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < 20; i++) {
+      const f = document.createElement("span");
+      f.className = "snowflake";
+      const size = (3.2 + (i % 4) * 1.4).toFixed(1);
+      const left = ((i * 5.1 + (i % 3) * 2.3) % 98).toFixed(1);
+      const dur = (9 + (i % 6) * 2.2).toFixed(1);
+      const delay = (-(i * 1.37) % 12).toFixed(2);
+      const drift = (i % 2 === 0 ? 1 : -1) * (10 + (i % 4) * 6);
+      f.style.cssText = `width:${size}px;height:${size}px;left:${left}%;animation-duration:${dur}s;animation-delay:${delay}s;--drift:${drift}px;opacity:${(0.35 + (i % 4) * 0.14).toFixed(2)};`;
+      frag.appendChild(f);
+    }
+    $snow.appendChild(frag);
+  }
+
+  function hideSplash(startTime) {
+    const $sp = document.getElementById("winter-splash");
+    if (!$sp) return;
+    const wait = Math.max(0, 750 - (Date.now() - startTime));
+    setTimeout(() => $sp.classList.add("is-gone"), wait);
+  }
+
   async function init() {
+    const t0 = Date.now();
     applyTheme();
     applyFont();
+    startSnow();
     try {
       const [idxR, freeR, relR, glossR] = await Promise.all([
         fetch("./data/index.json"),
@@ -824,6 +851,8 @@
       route();
     } catch (err) {
       $app.innerHTML = `<div class="empty-state">Məlumat yüklənərkən xəta baş verdi. Zəhmət olmasa səhifəni yeniləyin.</div>`;
+    } finally {
+      hideSplash(t0);
     }
 
     if ("serviceWorker" in navigator) {

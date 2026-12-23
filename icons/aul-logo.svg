@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="72%">
+      <stop offset="0%" stop-color="#9A2820"/>
+      <stop offset="65%" stop-color="#741B15"/>
+      <stop offset="100%" stop-color="#4A0E0B"/>
+    </radialGradient>
+    <linearGradient id="hatRed" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F03E3E"/>
+      <stop offset="65%" stop-color="#D11F1F"/>
+      <stop offset="100%" stop-color="#9F1414"/>
+    </linearGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#220504" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <!-- Full-bleed rich winter burgundy background (zero clipped borders!) -->
+  <rect width="512" height="512" fill="url(#bg)"/>
+
+  <!-- Subtle falling snow dots -->
+  <g fill="#FFFFFF">
+    <circle cx="88"  cy="96"  r="4.2" opacity="0.65"/>
+    <circle cx="148" cy="72"  r="2.6" opacity="0.45"/>
+    <circle cx="242" cy="64"  r="3.2" opacity="0.55"/>
+    <circle cx="386" cy="84"  r="4.5" opacity="0.7"/>
+    <circle cx="432" cy="144" r="2.8" opacity="0.5"/>
+    <circle cx="72"  cy="210" r="3.0" opacity="0.4"/>
+    <circle cx="442" cy="248" r="3.6" opacity="0.5"/>
+    <circle cx="96"  cy="364" r="3.8" opacity="0.55"/>
+    <circle cx="164" cy="424" r="2.5" opacity="0.4"/>
+    <circle cx="356" cy="418" r="3.4" opacity="0.55"/>
+    <circle cx="424" cy="368" r="4.0" opacity="0.6"/>
+    <circle cx="288" cy="442" r="2.4" opacity="0.4"/>
+    <circle cx="206" cy="112" r="2.2" opacity="0.35"/>
+    <circle cx="332" cy="126" r="2.8" opacity="0.45"/>
+    <circle cx="118" cy="296" r="2.2" opacity="0.35"/>
+    <circle cx="400" cy="306" r="2.4" opacity="0.4"/>
+  </g>
+
+  <!-- Bold AUL Typography (centered in maskable safe zone) -->
+  <text x="256" y="302"
+        text-anchor="middle"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-size="136"
+        font-weight="700"
+        letter-spacing="4"
+        fill="#FFFDF9"
+        filter="url(#softShadow)">AUL</text>
+
+  <!-- Festive Santa / New Year Hat perched cleanly on top of 'A' / 'AUL' -->
+  <g transform="translate(108, 102) rotate(-14)" filter="url(#softShadow)">
+    <!-- Red curved hat body -->
+    <path d="M 16 96 C 24 38, 72 8, 128 20 C 148 24, 162 40, 166 56 C 142 46, 118 52, 108 88 Z"
+          fill="url(#hatRed)"/>
+    <!-- Subtle highlight fold on hat -->
+    <path d="M 38 78 C 48 44, 82 26, 122 28"
+          fill="none" stroke="#FF7B7B" stroke-width="4" stroke-linecap="round" opacity="0.45"/>
+    <!-- Fluffy white fur cuff -->
+    <rect x="4" y="84" width="116" height="24" rx="12" fill="#FFFDF9"/>
+    <!-- Soft shadow line under fur -->
+    <path d="M 14 106 Q 62 110 110 106" fill="none" stroke="#E5DDD2" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Fluffy white pom-pom at tip -->
+    <circle cx="168" cy="58" r="16" fill="#FFFDF9"/>
+    <circle cx="164" cy="54" r="5" fill="#FFFFFF" opacity="0.8"/>
+  </g>
+
+  <!-- Subtle gold divider -->
+  <line x1="208" y1="330" x2="304" y2="330" stroke="#F5D98E" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+
+  <!-- Small neat 'LIT' label underneath -->
+  <text x="256" y="372"
+        text-anchor="middle"
+        font-family="'Segoe UI', system-ui, -apple-system, sans-serif"
+        font-size="34"
+        font-weight="700"
+        letter-spacing="14"
+        fill="#F5D98E">LIT</text>
+</svg>
