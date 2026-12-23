@@ -113,8 +113,8 @@
   }
 
   async function unlockWithCode(rawCode) {
-    const norm = rawCode.replace(/[^a-zA-Z0-9]/g, "").toUpperCase();
-    if (norm.length < 6) throw new Error("Kod formatı yanlışdır (məs: XXXX-XXXX).");
+    const norm = normAZ(rawCode).replace(/[^a-z0-9]/g, "").toUpperCase();
+    if (norm.length < 4) throw new Error("Giriş kodunu düzgün daxil edin.");
     const lookup = (await sha256Hex(norm + ":adu75")).slice(0, 12);
     const kRes = await fetch("./data/keys.json");
     const kData = await kRes.json();
@@ -338,7 +338,7 @@
       <header class="home-head">
         <div class="head-row">
           <div>
-            <div class="brand-kicker">ADU · 2026/2027 ${unlockedAll ? "· TAM VERSİYA" : "· NÜMUNƏ (4/75)"}</div>
+            <div class="brand-kicker">ADU · 2026/2027 ${unlockedAll ? "· TAM VERSİYA" : "· NÜMUNƏ (5/75)"}</div>
             <h1 class="brand-title">English &amp; American Literature</h1>
           </div>
           <div class="head-tools">
@@ -630,24 +630,20 @@
       <main class="card-screen">
         <div class="panel-card">
           <h1>Giriş kodunu daxil edin</h1>
-          <p>Bu sual tam versiyadadır. 75 sualın hamısını (Akademik + Asan bəndli + Normal/Geniş + Oflayn rejim) açmaq üçün sizə verilən 8 simvolluq kodu yazın.</p>
+          <p>İlk 5 sual pulsuzdur. Qalan 70 sualı (Akademik + Asan bəndli + Normal/Geniş + Oflayn rejim) açmaq üçün giriş kodunu yazın.</p>
           <form id="unlock-form">
-            <input id="code-in" class="code-input" type="text" maxlength="10" placeholder="XXXX-XXXX" autocomplete="off" spellcheck="false" required>
+            <input id="code-in" class="code-input" type="text" maxlength="20" placeholder="Giriş kodu" autocomplete="off" spellcheck="false" required>
             <div id="code-err" class="err-msg" hidden></div>
             <button id="code-btn" class="primary-btn" type="submit">75 Sualı Aç</button>
           </form>
           <a class="secondary-btn" href="${waHref}" target="_blank" rel="noopener">Tam versiyanı əldə etmək üçün yazın (WhatsApp)</a>
-          <a class="secondary-btn" href="#/q/1">Pulsuz 4 nümunə suala bax (#01, #06, #43, #67)</a>
+          <a class="secondary-btn" href="#/q/1">Pulsuz ilk 5 suala bax (#01–#05)</a>
         </div>
       </main>
     `;
 
     document.getElementById("btn-theme").onclick = () => { state.theme = state.theme === "dark" ? "light" : "dark"; applyTheme(); renderUnlock(nextId); };
     const $in = document.getElementById("code-in");
-    $in.addEventListener("input", () => {
-      const v = $in.value.replace(/[^a-zA-Z0-9]/g, "").toUpperCase().slice(0, 8);
-      $in.value = v.length > 4 ? v.slice(0, 4) + "-" + v.slice(4) : v;
-    });
 
     document.getElementById("unlock-form").onsubmit = async (e) => {
       e.preventDefault();
@@ -686,7 +682,7 @@
           <div class="step-box"><b>Android (Chrome):</b> Sağ üst menyu (⋮) → <b>"Ana ekrana əlavə et"</b> / <b>"Tətbiqi quraşdır"</b>.</div>
           <div class="step-box"><b>iPhone (Safari):</b> Aşağıdakı <b>Paylaş (↑)</b> düyməsi → <b>"Ana Ekrana Əlavə Et"</b> → <b>"Əlavə et"</b>.</div>
           <div class="step-box"><b>Çap &amp; Mobil PDF-lər:</b> Bu elektron versiyanın eyni məzmunlu 92 səhifəlik A4 Çap və 218 səhifəlik Mobil PDF versiyaları da mövcuddur.</div>
-          <p style="font-size:12.5px;color:var(--muted);margin-top:10px;">Versiya ${APP_VERSION} · ${state.lic ? "Aktiv lisenziya: " + esc(state.lic) : "Nümunə rejim (4/75 sual açıq)"}</p>
+          <p style="font-size:12.5px;color:var(--muted);margin-top:10px;">Versiya ${APP_VERSION} · ${state.lic ? "Aktiv lisenziya: " + esc(state.lic) : "Nümunə rejim (5/75 sual açıq)"}</p>
           <button id="btn-reset" class="secondary-btn" type="button">Oxunma irəliləyişini sıfırla</button>
         </div>
       </main>
