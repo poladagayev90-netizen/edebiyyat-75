@@ -243,8 +243,77 @@
     return text.slice(s, e);
   }
 
+  function buildDesktopSidebar(activeId) {
+    const all = state.index.questions;
+    const doneCount = state.read.size;
+    const pct = Math.round((doneCount / all.length) * 100);
+    const unlockedAll = isUnlocked();
+    const qNorm = normAZ(state.search.trim());
+
+    let listHtml = "";
+    for (const sec of state.index.sections) {
+      const items = all.filter((item) => {
+        if (item.sec !== sec.code) return false;
+        if (!qNorm) return true;
+        return normAZ(`${item.id} ${item.en} ${item.az} ${RULE_AZ[item.rule]}`).includes(qNorm);
+      });
+      if (!items.length) continue;
+      listHtml += `<div class="desk-sec-lbl">Bölmə ${esc(sec.num)} · ${esc(sec.az)}</div>`;
+      listHtml += items.map((item) => {
+        const canOpen = item.free || unlockedAll;
+        const done = state.read.has(item.id);
+        const ico = done ? '<span class="desk-q-ico done">✓</span>' : (!canOpen ? '<span class="desk-q-ico">🔒</span>' : '');
+        return `<a class="desk-q-link ${item.id === activeId ? "active" : ""}" href="${canOpen ? "#/q/" + item.id : "#/unlock?next=" + item.id}">
+          <span class="desk-q-num">${String(item.id).padStart(2, "0")}.</span>
+          <span class="desk-q-txt">${esc(item.en)}</span>
+          ${ico}
+        </a>`;
+      }).join("");
+    }
+
+    return `
+      <aside class="desk-sidebar">
+        <div class="desk-side-head">
+          <div class="head-row">
+            <a href="#/">
+              <div class="brand-kicker">ADU · 2026/2027 ${unlockedAll ? "· TAM" : "· 5/75"}</div>
+              <div class="brand-title">Ədəbiyyat 75</div>
+            </a>
+            <a class="icon-btn" href="#/about" title="Haqqında">${ICONS.info}</a>
+          </div>
+          <div class="prog-wrap" style="margin-top:10px;">
+            <div class="prog-meta"><span><b>${doneCount}/75</b> (${pct}%)</span><span>${unlockedAll ? esc(state.lic) : '<a href="#/unlock" style="color:var(--accent);font-weight:700;">Kodu yaz →</a>'}</span></div>
+            <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
+          </div>
+        </div>
+        <div class="desk-side-search">
+          <div class="search-box">
+            <span class="search-ico">${ICONS.search}</span>
+            <input id="desk-search" class="search-input" type="search" placeholder="Sual axtar…" value="${esc(state.search)}" autocomplete="off">
+          </div>
+        </div>
+        <div class="desk-side-list" id="desk-side-list">${listHtml || '<div class="empty-state" style="padding:20px;">Tapılmadı</div>'}</div>
+      </aside>`;
+  }
+
+  function wireDesktopSidebar(activeId, rerender) {
+    const $ds = document.getElementById("desk-search");
+    if ($ds) {
+      $ds.oninput = (e) => {
+        state.search = e.target.value;
+        const pos = $ds.selectionStart;
+        rerender();
+        const $ds2 = document.getElementById("desk-search");
+        if ($ds2) { $ds2.focus(); $ds2.setSelectionRange(pos, pos); }
+      };
+    }
+    const $act = document.querySelector(".desk-q-link.active");
+    if ($act) $act.scrollIntoView({ block: "nearest" });
+  }
+
   /* ---------- Views ---------- */
   function renderHome() {
+    $app.classList.remove("has-desk");
     hidePopover();
     const all = state.index.questions;
     const doneCount = state.read.size;
@@ -459,7 +528,10 @@
       return (t && (t.free || isUnlocked())) ? "#/q/" + targetId : "#/unlock?next=" + targetId;
     };
 
+    $app.classList.add("has-desk");
     $app.innerHTML = `
+      ${buildDesktopSidebar(id)}
+      <div class="desk-main">
       <nav class="read-bar">
         <div class="read-left">
           <a class="icon-btn" href="#/" aria-label="Mündəricat">${ICONS.back}</a>
@@ -533,7 +605,9 @@
           <span>${state.lic ? "Lisenziya: " + esc(state.lic) : "Nümunə versiya"}</span>
         </div>
       </article>
+      </div>
     `;
+    wireDesktopSidebar(id, () => renderQuestion(id));
 
     window.scrollTo(0, 0);
 
@@ -615,6 +689,7 @@
   }
 
   function renderUnlock(nextId) {
+    $app.classList.remove("has-desk");
     hidePopover();
     const waText = encodeURIComponent("Salam! ADU English & American Literature 2026/2027 (75 Sual) tam elektron versiya üçün giriş kodu əldə etmək istəyirəm.");
     const waHref = WA_NUMBER ? `https://wa.me/${WA_NUMBER}?text=${waText}` : `https://wa.me/?text=${waText}`;
@@ -665,6 +740,7 @@
   }
 
   function renderAbout() {
+    $app.classList.remove("has-desk");
     hidePopover();
     $app.innerHTML = `
       <nav class="read-bar">
