@@ -950,8 +950,9 @@ button { background: none; border: none; cursor: pointer; }
     padding: 10px 28px;
   }
   .desk-main .read-wrap {
-    max-width: 74ch;
-    padding: 28px 36px 48px;
+    max-width: 980px;
+    width: 100%;
+    padding: 28px 44px 52px;
   }
   .desk-main .q-title-en { font-size: 25px; }
   .desk-main .mode-panel {
