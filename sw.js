@@ -1,4 +1,4 @@
-const CACHE_NAME = "adu75-v6";
+const CACHE_NAME = "adu75-v7";
 const PRECACHE = [
   "./",
   "./index.html",
