@@ -697,6 +697,7 @@
   }
 
   function renderUnlock(nextId) {
+    document.body.classList.remove("is-reading");
     $app.classList.remove("has-desk");
     hidePopover();
     const waText = encodeURIComponent("Salam! ADU English & American Literature 2026/2027 (75 Sual) tam elektron versiya üçün giriş kodu əldə etmək istəyirəm.");
@@ -790,8 +791,12 @@
     const h = location.hash || "#/";
     if (h.startsWith("#/q/")) {
       const id = parseInt(h.slice(4), 10);
-      if (id >= 1 && id <= 75) return renderQuestion(id);
+      if (id >= 1 && id <= 75) {
+        document.body.classList.add("is-reading");
+        return renderQuestion(id);
+      }
     }
+    document.body.classList.remove("is-reading");
     if (h.startsWith("#/unlock")) {
       const m = h.match(/next=(\d+)/);
       return renderUnlock(m ? parseInt(m[1], 10) : null);
@@ -817,7 +822,7 @@
       const dur = (9 + (i % 6) * 2.2).toFixed(1);
       const delay = (-(i * 1.37) % 12).toFixed(2);
       const drift = (i % 2 === 0 ? 1 : -1) * (10 + (i % 4) * 6);
-      f.style.cssText = `width:${size}px;height:${size}px;left:${left}%;animation-duration:${dur}s;animation-delay:${delay}s;--drift:${drift}px;opacity:${(0.35 + (i % 4) * 0.14).toFixed(2)};`;
+      f.style.cssText = `width:${size}px;height:${size}px;left:${left}%;animation-duration:${dur}s;animation-delay:${delay}s;--drift:${drift}px;opacity:${(0.16 + (i % 4) * 0.06).toFixed(2)};`;
       frag.appendChild(f);
     }
     $snow.appendChild(frag);

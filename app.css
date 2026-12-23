@@ -1040,20 +1040,23 @@ button { background: none; border: none; cursor: pointer; }
   z-index: 50;
   overflow: hidden;
 }
+body.is-reading .snow-layer {
+  display: none;
+}
 .snowflake {
   position: absolute;
   top: -12px;
   border-radius: 50%;
-  background: rgba(138, 155, 178, 0.42);
-  box-shadow: 0 0 3px rgba(255, 255, 255, 0.65);
+  background: rgba(138, 155, 178, 0.25);
+  box-shadow: 0 0 2px rgba(255, 255, 255, 0.45);
   will-change: transform;
   animation-name: snowFall;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
 }
 [data-theme="dark"] .snowflake {
-  background: rgba(255, 255, 255, 0.58);
-  box-shadow: 0 0 4px rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.30);
+  box-shadow: 0 0 3px rgba(255, 255, 255, 0.2);
 }
 @keyframes snowFall {
   0%   { transform: translate3d(0, -14px, 0); }
