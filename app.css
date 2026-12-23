@@ -981,3 +981,26 @@ button { background: none; border: none; cursor: pointer; }
     right: 24px;
   }
 }
+
+/* ---------- Inline AZ Gloss & ESER Intro Tip ---------- */
+.az-gloss {
+  color: var(--soft);
+  font-style: italic;
+  font-size: 0.9em;
+  font-weight: 400;
+}
+.q-intro-tip {
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--soft);
+  background: var(--surface-soft);
+  border-left: 3px solid var(--accent);
+  padding: 9px 12px;
+  border-radius: 6px;
+  margin: 0 0 18px 0;
+}
+.q-intro-tip a {
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: underline;
+}

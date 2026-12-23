@@ -500,6 +500,7 @@
         <section class="sec-block">
           <h2 class="sec-heading">${esc(sec.h)}</h2>
           <p class="sec-para">${sec.p}</p>
+          ${sec.ul && sec.ul.length ? `<ul class="sec-bullets">${sec.ul.map((li) => `<li>${li}</li>`).join("")}</ul>` : ""}
         </section>`).join("");
     }
 
@@ -584,14 +585,11 @@
           <button type="button" id="close-hint">Başa düşdüm</button>
         </div>` : ""}
 
+        ${q.intro_ref ? `<div class="q-intro-tip">Giriş üçün əvvəlki sualdan (<a href="${goHref(q.intro_ref)}">#${String(q.intro_ref).padStart(2, "0")}</a>) müəllif haqqında 1–2 cümlə götürə bilərsən.</div>` : ""}
+
         <div class="article-body ${state.examNight ? "exam-night" : ""}" id="article-body">
           ${bodyHtml}
         </div>
-
-        <aside class="vocab-foot">
-          <div class="vocab-foot-h">Əsas Lüğət</div>
-          ${vocabHtml}
-        </aside>
 
         <button class="done-btn ${isDone ? "is-done" : ""}" id="btn-done" type="button">
           ${isDone ? ICONS.check + " Oxunub (geri al)" : "Oxudum ✓"}
