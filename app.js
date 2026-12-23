@@ -16,6 +16,7 @@
     check: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
     chev: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>',
     spark: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+    sidebar: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>',
   };
 
   const RULE_AZ = { DOVR: "DÖVR", YAZICI: "YAZIÇI", ESER: "ƏSƏR" };
@@ -34,6 +35,7 @@
     styleMode: localStorage.getItem(PREFIX + "style") || "ac",     // ac | ez | facts
     sizeMode: localStorage.getItem(PREFIX + "size") || "ext",      // norm | ext
     examNight: localStorage.getItem(PREFIX + "examNight") === "1",
+    sideHidden: localStorage.getItem(PREFIX + "sideHidden") === "1",
     hintClosed: localStorage.getItem(PREFIX + "hintClosed") === "1",
     lic: localStorage.getItem(PREFIX + "lic") || "",
     search: "",
@@ -529,11 +531,13 @@
     };
 
     $app.classList.add("has-desk");
+    $app.classList.toggle("side-hidden", state.sideHidden);
     $app.innerHTML = `
       ${buildDesktopSidebar(id)}
       <div class="desk-main">
       <nav class="read-bar">
         <div class="read-left">
+          <button class="icon-btn desk-toggle-btn" id="btn-side" type="button" style="display:none;" title="Yan paneli aç/bağla" aria-label="Yan paneli aç/bağla">${ICONS.sidebar}</button>
           <a class="icon-btn" href="#/" aria-label="Mündəricat">${ICONS.back}</a>
           <span class="read-pos">${String(id).padStart(2, "0")} / 75</span>
         </div>
@@ -612,6 +616,12 @@
     window.scrollTo(0, 0);
 
     // Controls
+    const $bs = document.getElementById("btn-side");
+    if ($bs) $bs.onclick = () => {
+      state.sideHidden = !state.sideHidden;
+      localStorage.setItem(PREFIX + "sideHidden", state.sideHidden ? "1" : "0");
+      $app.classList.toggle("side-hidden", state.sideHidden);
+    };
     document.getElementById("btn-fminus").onclick = () => { if (state.fontIdx > 0) { state.fontIdx--; applyFont(); } };
     document.getElementById("btn-fplus").onclick = () => { if (state.fontIdx < FONT_SIZES.length - 1) { state.fontIdx++; applyFont(); } };
     document.getElementById("btn-theme").onclick = () => { state.theme = state.theme === "dark" ? "light" : "dark"; applyTheme(); renderQuestion(id); };

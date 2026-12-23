@@ -885,6 +885,20 @@ button { background: none; border: none; cursor: pointer; }
     min-height: 100dvh;
     padding-bottom: 0;
   }
+  .app-shell.has-desk.side-hidden {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .app-shell.has-desk.side-hidden .desk-sidebar {
+    display: none;
+  }
+  .app-shell.has-desk.side-hidden .desk-main .read-wrap {
+    max-width: 1080px;
+  }
+  .app-shell.has-desk.side-hidden .gloss-pop {
+    left: 24px;
+    right: 24px;
+  }
+  .desk-toggle-btn { display: inline-flex !important; }
   .desk-sidebar {
     display: flex;
     flex-direction: column;
