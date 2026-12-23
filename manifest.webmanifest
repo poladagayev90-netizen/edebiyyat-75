@@ -1,0 +1,16 @@
+{
+  "name": "ADU Ədəbiyyat 75 · 2026/2027",
+  "short_name": "Ədəbiyyat 75",
+  "description": "ADU English & American Literature 2026/2027 — 75 suallıq oflayn elektron imtahan vəsaiti",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FBF9F4",
+  "theme_color": "#8A231A",
+  "lang": "az",
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

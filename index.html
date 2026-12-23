@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FBF9F4" id="meta-theme">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Ədəbiyyat 75">
+  <title>English &amp; American Literature — 75 Sual</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="./icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,700;1,7..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./app.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <div class="boot-loader">Yüklənir…</div>
+  </div>
+
+  <!-- Floating Double-Tap / Double-Click Word Definition Popover -->
+  <div id="gloss-pop" class="gloss-pop" role="dialog" aria-live="polite" hidden>
+    <div class="gloss-top">
+      <div class="gloss-word-wrap">
+        <span id="gloss-word" class="gloss-word"></span>
+        <span id="gloss-badge" class="gloss-badge" hidden>İmtahan termini</span>
+      </div>
+      <div class="gloss-actions">
+        <button id="gloss-speak" class="icon-btn-xs" type="button" aria-label="Tələffüzü dinlə" title="Tələffüzü dinlə">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        </button>
+        <button id="gloss-close" class="icon-btn-xs" type="button" aria-label="Bağla">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="gloss-def" class="gloss-def"></div>
+  </div>
+
+  <!-- SW Update Toast -->
+  <div id="update-toast" class="update-toast" hidden>
+    <span>Yeni versiya hazırdır</span>
+    <button id="update-btn" type="button">Yenilə</button>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

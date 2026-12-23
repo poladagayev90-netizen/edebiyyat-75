@@ -1,0 +1,771 @@
+(() => {
+  "use strict";
+
+  // Konfiqurasiya: WhatsApp nömrəsini (məs. "994501234567") əlavə etsəniz birbaşa sizə açılar
+  const WA_NUMBER = "";
+  const APP_VERSION = "1.0.0";
+  const PREFIX = "adu75:";
+
+  const ICONS = {
+    back: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>',
+    moon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
+    sun: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>',
+    info: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>',
+    search: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
+    lock: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+    check: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+    chev: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>',
+    spark: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+  };
+
+  const RULE_AZ = { DOVR: "DÖVR", YAZICI: "YAZIÇI", ESER: "ƏSƏR" };
+  const FONT_SIZES = [16, 18, 20, 22];
+
+  const state = {
+    index: null,
+    free: {},
+    unlocked: {},
+    related: {},
+    glossary: {},
+    read: new Set(loadJSON("read", [])),
+    last: Number(localStorage.getItem(PREFIX + "last") || 0),
+    fontIdx: Number(localStorage.getItem(PREFIX + "font") || 1),
+    theme: localStorage.getItem(PREFIX + "theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"),
+    styleMode: localStorage.getItem(PREFIX + "style") || "ac",     // ac | ez | facts
+    sizeMode: localStorage.getItem(PREFIX + "size") || "ext",      // norm | ext
+    examNight: localStorage.getItem(PREFIX + "examNight") === "1",
+    hintClosed: localStorage.getItem(PREFIX + "hintClosed") === "1",
+    lic: localStorage.getItem(PREFIX + "lic") || "",
+    search: "",
+    filter: "ALL",
+    collapsed: new Set(),
+    deferredPrompt: null,
+    pendingUnlockId: null,
+  };
+
+  const $app = document.getElementById("app");
+  const $pop = document.getElementById("gloss-pop");
+  const $popWord = document.getElementById("gloss-word");
+  const $popBadge = document.getElementById("gloss-badge");
+  const $popDef = document.getElementById("gloss-def");
+  const $popSpeak = document.getElementById("gloss-speak");
+  const $popClose = document.getElementById("gloss-close");
+
+  function loadJSON(key, fallback) {
+    try { return JSON.parse(localStorage.getItem(PREFIX + key) || "null") ?? fallback; }
+    catch { return fallback; }
+  }
+  function saveJSON(key, val) {
+    try { localStorage.setItem(PREFIX + key, JSON.stringify(val)); } catch {}
+  }
+
+  function normAZ(s) {
+    return (s || "")
+      .toLowerCase()
+      .replace(/ə/g, "e").replace(/ç/g, "c").replace(/ş/g, "s")
+      .replace(/ı/g, "i").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ğ/g, "g");
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
+  function applyTheme() {
+    document.documentElement.setAttribute("data-theme", state.theme);
+    const meta = document.getElementById("meta-theme");
+    if (meta) meta.setAttribute("content", state.theme === "dark" ? "#14120F" : "#FBF9F4");
+    localStorage.setItem(PREFIX + "theme", state.theme);
+  }
+
+  function applyFont() {
+    const px = FONT_SIZES[Math.max(0, Math.min(FONT_SIZES.length - 1, state.fontIdx))];
+    document.documentElement.style.setProperty("--read-size", px + "px");
+    localStorage.setItem(PREFIX + "font", String(state.fontIdx));
+  }
+
+  function b64ToBytes(b64) {
+    const bin = atob(b64);
+    const out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function bytesToB64(bytes) {
+    let bin = "";
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+
+  async function sha256Hex(str) {
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+    return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+  }
+
+  async function decryptLockedWithMaster(masterKeyBytes) {
+    const res = await fetch("./data/locked.bin");
+    if (!res.ok) throw new Error("locked.bin yüklənmədi");
+    const raw = new Uint8Array(await res.arrayBuffer());
+    const iv = raw.slice(0, 12);
+    const ct = raw.slice(12);
+    const key = await crypto.subtle.importKey("raw", masterKeyBytes, { name: "AES-GCM" }, false, ["decrypt"]);
+    const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, key, ct);
+    const json = JSON.parse(new TextDecoder().decode(pt));
+    state.unlocked = json;
+  }
+
+  async function unlockWithCode(rawCode) {
+    const norm = rawCode.replace(/[^a-zA-Z0-9]/g, "").toUpperCase();
+    if (norm.length < 6) throw new Error("Kod formatı yanlışdır (məs: XXXX-XXXX).");
+    const lookup = (await sha256Hex(norm + ":adu75")).slice(0, 12);
+    const kRes = await fetch("./data/keys.json");
+    const kData = await kRes.json();
+    const entry = kData.keys.find((e) => e.h === lookup);
+    if (!entry) throw new Error("Kod yanlışdır. Zəhmət olmasa yoxlayıb yenidən daxil edin.");
+
+    const baseKey = await crypto.subtle.importKey("raw", new TextEncoder().encode(norm), "PBKDF2", false, ["deriveKey"]);
+    const kek = await crypto.subtle.deriveKey(
+      { name: "PBKDF2", salt: b64ToBytes(entry.s), iterations: kData.iters, hash: "SHA-256" },
+      baseKey,
+      { name: "AES-GCM", length: 256 },
+      false,
+      ["decrypt"]
+    );
+    const mkBuf = await crypto.subtle.decrypt(
+      { name: "AES-GCM", iv: b64ToBytes(entry.i), additionalData: new TextEncoder().encode(entry.l) },
+      kek,
+      b64ToBytes(entry.w)
+    );
+    const mkBytes = new Uint8Array(mkBuf);
+    await decryptLockedWithMaster(mkBytes);
+    localStorage.setItem(PREFIX + "mk", bytesToB64(mkBytes));
+    localStorage.setItem(PREFIX + "lic", entry.l);
+    state.lic = entry.l;
+    return entry.l;
+  }
+
+  async function restoreUnlockIfSaved() {
+    const saved = localStorage.getItem(PREFIX + "mk");
+    if (!saved) return;
+    try {
+      await decryptLockedWithMaster(b64ToBytes(saved));
+    } catch {
+      localStorage.removeItem(PREFIX + "mk");
+      localStorage.removeItem(PREFIX + "lic");
+      state.lic = "";
+    }
+  }
+
+  function isUnlocked() {
+    return Object.keys(state.unlocked).length > 0;
+  }
+
+  function getQuestion(id) {
+    const k = String(id);
+    return state.free[k] || state.unlocked[k] || null;
+  }
+
+  /* ---------- Double-Tap / Double-Click Word Glossary ---------- */
+  function lookupWord(rawWord, currentQ) {
+    const cleaned = (rawWord || "").replace(/^[^a-zA-Z'-]+|[^a-zA-Z'-]+$/g, "");
+    if (!cleaned || cleaned.length < 2) return null;
+    const low = cleaned.toLowerCase();
+
+    // Check current question's own vocab first (including multi-word matches)
+    if (currentQ && currentQ.vocab) {
+      for (const [enW, azW] of currentQ.vocab) {
+        const el = enW.toLowerCase();
+        if (el === low || el.split(/\s+/).includes(low)) {
+          return { t: enW, az: azW, exam: true };
+        }
+      }
+    }
+
+    // Try exact + simple morphological stems in unified 344-term glossary
+    const candidates = [low];
+    if (low.endsWith("ies") && low.length > 4) candidates.push(low.slice(0, -3) + "y");
+    if (low.endsWith("es") && low.length > 4) candidates.push(low.slice(0, -2));
+    if (low.endsWith("s") && low.length > 3) candidates.push(low.slice(0, -1));
+    if (low.endsWith("ed") && low.length > 4) { candidates.push(low.slice(0, -2)); candidates.push(low.slice(0, -1)); }
+    if (low.endsWith("ing") && low.length > 5) { candidates.push(low.slice(0, -3)); candidates.push(low.slice(0, -3) + "e"); }
+
+    for (const c of candidates) {
+      if (state.glossary[c]) return state.glossary[c];
+    }
+
+    // Multi-word glossary fallback
+    for (const k of Object.keys(state.glossary)) {
+      if (k.includes(" ") && k.split(/\s+/).includes(low) && low.length >= 4) {
+        return state.glossary[k];
+      }
+    }
+    return { t: cleaned, az: "Lüğətdə ayrıca qeyd yoxdur — yuxarıdakı səs düyməsi ilə ingiliscə tələffüzünü dinləyə bilərsiniz.", exam: false };
+  }
+
+  let currentSpokenWord = "";
+  function showPopover(entry) {
+    if (!entry) return;
+    currentSpokenWord = entry.t;
+    $popWord.textContent = entry.t;
+    $popDef.textContent = entry.az;
+    $popBadge.hidden = !entry.exam;
+    $pop.hidden = false;
+  }
+  function hidePopover() { $pop.hidden = true; }
+
+  $popClose.addEventListener("click", hidePopover);
+  $popSpeak.addEventListener("click", () => {
+    if (!currentSpokenWord || !("speechSynthesis" in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(currentSpokenWord);
+      u.lang = "en-GB";
+      u.rate = 0.92;
+      window.speechSynthesis.speak(u);
+    } catch {}
+  });
+  document.addEventListener("click", (e) => {
+    if (!$pop.hidden && !$pop.contains(e.target) && !e.target.closest(".article-body")) {
+      hidePopover();
+    }
+  });
+
+  function extractWordAtPoint(x, y) {
+    let range = null;
+    if (document.caretRangeFromPoint) range = document.caretRangeFromPoint(x, y);
+    else if (document.caretPositionFromPoint) {
+      const pos = document.caretPositionFromPoint(x, y);
+      if (pos) { range = document.createRange(); range.setStart(pos.offsetNode, pos.offset); }
+    }
+    if (!range || range.startContainer.nodeType !== 3) return "";
+    const text = range.startContainer.textContent || "";
+    let s = range.startOffset, e = range.startOffset;
+    while (s > 0 && /[a-zA-Z'-]/.test(text[s - 1])) s--;
+    while (e < text.length && /[a-zA-Z'-]/.test(text[e])) e++;
+    return text.slice(s, e);
+  }
+
+  /* ---------- Views ---------- */
+  function renderHome() {
+    hidePopover();
+    const all = state.index.questions;
+    const doneCount = state.read.size;
+    const pct = Math.round((doneCount / all.length) * 100);
+    const unlockedAll = isUnlocked();
+    const qNorm = normAZ(state.search.trim());
+
+    const matchesSearch = (item) => {
+      if (state.filter === "UNREAD" && state.read.has(item.id)) return false;
+      if (["DOVR", "YAZICI", "ESER"].includes(state.filter) && item.rule !== state.filter) return false;
+      if (!qNorm) return true;
+      const hay = normAZ(`${item.id} ${item.en} ${item.az} ${RULE_AZ[item.rule]}`);
+      if (hay.includes(qNorm)) return true;
+      // Search inside <mark> facts if question is accessible
+      const fullQ = getQuestion(item.id);
+      if (fullQ && fullQ.facts) {
+        const factHay = normAZ(fullQ.facts.map((f) => f.items.join(" ")).join(" "));
+        if (factHay.includes(qNorm)) return true;
+      }
+      return false;
+    };
+
+    const resumeItem = state.last ? all.find((x) => x.id === state.last) : null;
+    const resumeHtml = resumeItem ? `
+      <a class="resume-card" href="#/q/${resumeItem.id}">
+        <div>
+          <div class="resume-lbl">Davam et</div>
+          <div class="resume-title">${String(resumeItem.id).padStart(2, "0")}. ${esc(resumeItem.en)}</div>
+        </div>
+        <span class="resume-go">Aç →</span>
+      </a>` : "";
+
+    let groupsHtml = "";
+    let totalShown = 0;
+    for (const sec of state.index.sections) {
+      const items = all.filter((x) => x.sec === sec.code && matchesSearch(x));
+      if (!items.length) continue;
+      totalShown += items.length;
+      const secDone = items.filter((x) => state.read.has(x.id)).length;
+      const isCol = !qNorm && state.collapsed.has(sec.code);
+      const rows = items.map((item) => {
+        const canOpen = item.free || unlockedAll;
+        const done = state.read.has(item.id);
+        const stHtml = done
+          ? `<span class="q-item-st done" title="Oxunub">${ICONS.check}</span>`
+          : (!canOpen ? `<span class="q-item-st" title="Kilidli">${ICONS.lock}</span>` : `<span class="q-item-st"></span>`);
+        const freeBadge = item.free && !unlockedAll ? `<span class="free-tag">NÜMUNƏ</span>` : "";
+        return `
+          <a class="q-item" href="${canOpen ? "#/q/" + item.id : "#/unlock?next=" + item.id}">
+            <span class="q-item-num">${String(item.id).padStart(2, "0")}.</span>
+            <div class="q-item-main">
+              <div class="q-item-en">${esc(item.en)}</div>
+              <div class="q-item-meta">
+                <span class="rule-tag">${RULE_AZ[item.rule]}</span>
+                ${freeBadge}
+              </div>
+            </div>
+            ${stHtml}
+          </a>`;
+      }).join("");
+
+      groupsHtml += `
+        <section class="era-group ${isCol ? "collapsed" : ""}" data-sec="${sec.code}">
+          <button class="era-head" type="button" data-toggle-sec="${sec.code}">
+            <div>
+              <div class="era-title">Bölmə ${esc(sec.num)} · ${esc(sec.az)}</div>
+              <div class="era-sub">Suallar ${esc(sec.range)}</div>
+            </div>
+            <div class="era-right">
+              <span>${secDone}/${items.length}</span>
+              <span class="era-chev">${ICONS.chev}</span>
+            </div>
+          </button>
+          <div class="era-body">${rows}</div>
+        </section>`;
+    }
+
+    if (!totalShown) {
+      groupsHtml = `<div class="empty-state">Axtarışa uyğun sual tapılmadı.</div>`;
+    }
+
+    const filters = [
+      ["ALL", "Hamısı"],
+      ["DOVR", "DÖVR"],
+      ["YAZICI", "YAZIÇI"],
+      ["ESER", "ƏSƏR"],
+      ["UNREAD", "Oxunmamış"],
+    ].map(([k, lbl]) => `<button class="chip ${state.filter === k ? "active" : ""}" type="button" data-filter="${k}">${lbl}</button>`).join("");
+
+    $app.innerHTML = `
+      <header class="home-head">
+        <div class="head-row">
+          <div>
+            <div class="brand-kicker">ADU · 2026/2027 ${unlockedAll ? "· TAM VERSİYA" : "· NÜMUNƏ (4/75)"}</div>
+            <h1 class="brand-title">English &amp; American Literature</h1>
+          </div>
+          <div class="head-tools">
+            <button class="icon-btn" id="btn-theme" type="button" aria-label="Mövzu">${state.theme === "dark" ? ICONS.sun : ICONS.moon}</button>
+            <a class="icon-btn" href="#/about" aria-label="Haqqında">${ICONS.info}</a>
+          </div>
+        </div>
+        <div class="prog-wrap">
+          <div class="prog-meta">
+            <span><b>${doneCount} / 75</b> oxundu (${pct}%)</span>
+            <span>${unlockedAll ? "Lisenziya: " + esc(state.lic) : '<a href="#/unlock" style="color:var(--accent);font-weight:700;">Tam versiyanı aç →</a>'}</span>
+          </div>
+          <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
+        </div>
+      </header>
+      ${resumeHtml}
+      <div class="search-bar-wrap">
+        <div class="search-box">
+          <span class="search-ico">${ICONS.search}</span>
+          <input id="search-in" class="search-input" type="search" placeholder="Sual, yazıçı, əsər axtar (məs: coser, hamlet)…" value="${esc(state.search)}" autocomplete="off">
+          ${state.search ? '<button id="search-clr" class="search-clear" type="button" aria-label="Təmizlə">✕</button>' : ""}
+        </div>
+        <div class="filter-row">${filters}</div>
+      </div>
+      <main class="toc-list">${groupsHtml}</main>
+    `;
+
+    document.getElementById("btn-theme").onclick = () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      applyTheme();
+      renderHome();
+    };
+    const $s = document.getElementById("search-in");
+    $s.oninput = (e) => {
+      state.search = e.target.value;
+      const pos = $s.selectionStart;
+      renderHome();
+      const $s2 = document.getElementById("search-in");
+      if ($s2) { $s2.focus(); $s2.setSelectionRange(pos, pos); }
+    };
+    const $clr = document.getElementById("search-clr");
+    if ($clr) $clr.onclick = () => { state.search = ""; renderHome(); };
+
+    $app.querySelectorAll("[data-filter]").forEach((b) => {
+      b.onclick = () => { state.filter = b.dataset.filter; renderHome(); };
+    });
+    $app.querySelectorAll("[data-toggle-sec]").forEach((b) => {
+      b.onclick = () => {
+        const sc = b.dataset.toggleSec;
+        if (state.collapsed.has(sc)) state.collapsed.delete(sc);
+        else state.collapsed.add(sc);
+        b.closest(".era-group").classList.toggle("collapsed");
+      };
+    });
+  }
+
+  function renderQuestion(id) {
+    hidePopover();
+    const q = getQuestion(id);
+    if (!q) {
+      state.pendingUnlockId = id;
+      location.hash = "#/unlock?next=" + id;
+      return;
+    }
+
+    state.last = id;
+    localStorage.setItem(PREFIX + "last", String(id));
+    const isDone = state.read.has(id);
+
+    // Build body based on styleMode (ac | ez | facts) & sizeMode (norm | ext)
+    let bodyHtml = "";
+    if (state.styleMode === "facts") {
+      bodyHtml = q.facts.map((f) => `
+        <section class="sec-block">
+          <h2 class="sec-heading">${esc(f.h)}</h2>
+          <div class="facts-grid">${f.items.map((it) => `<span class="fact-pill">${it}</span>`).join("")}</div>
+        </section>`).join("");
+    } else if (state.styleMode === "ez") {
+      const list = state.sizeMode === "norm" ? q.views.ez_norm : q.views.ez_ext;
+      bodyHtml = list.map((sec) => `
+        <section class="sec-block">
+          <h2 class="sec-heading">${esc(sec.h)}</h2>
+          <ul class="sec-bullets">${sec.b.map((li) => `<li>${li}</li>`).join("")}</ul>
+        </section>`).join("");
+    } else {
+      const list = state.sizeMode === "norm" ? q.views.ac_norm : q.views.ac_ext;
+      bodyHtml = list.map((sec) => `
+        <section class="sec-block">
+          <h2 class="sec-heading">${esc(sec.h)}</h2>
+          <p class="sec-para">${sec.p}</p>
+        </section>`).join("");
+    }
+
+    const vocabHtml = q.vocab.map(([enW, azW]) =>
+      `<div class="vocab-item"><b>${esc(enW)}</b> — ${esc(azW)}</div>`
+    ).join("");
+
+    const relIds = state.related[String(id)] || [];
+    const relHtml = relIds.length ? `
+      <div class="related-box">
+        <div class="related-h">Əlaqəli suallar</div>
+        <div class="related-chips">
+          ${relIds.map((rid) => {
+            const item = state.index.questions.find((x) => x.id === rid);
+            if (!item) return "";
+            const canOpen = item.free || isUnlocked();
+            const shortTitle = item.en.length > 34 ? item.en.slice(0, 34) + "…" : item.en;
+            return `<a class="rel-chip" href="${canOpen ? "#/q/" + rid : "#/unlock?next=" + rid}"><b>#${String(rid).padStart(2, "0")}</b> ${esc(shortTitle)}</a>`;
+          }).join("")}
+        </div>
+      </div>` : "";
+
+    const prevId = id > 1 ? id - 1 : null;
+    const nextId = id < 75 ? id + 1 : null;
+    const goHref = (targetId) => {
+      if (!targetId) return "#/";
+      const t = state.index.questions.find((x) => x.id === targetId);
+      return (t && (t.free || isUnlocked())) ? "#/q/" + targetId : "#/unlock?next=" + targetId;
+    };
+
+    $app.innerHTML = `
+      <nav class="read-bar">
+        <div class="read-left">
+          <a class="icon-btn" href="#/" aria-label="Mündəricat">${ICONS.back}</a>
+          <span class="read-pos">${String(id).padStart(2, "0")} / 75</span>
+        </div>
+        <div class="read-tools">
+          <button class="icon-btn" id="btn-fminus" type="button" aria-label="Şrifti kiçilt">A−</button>
+          <button class="icon-btn" id="btn-fplus" type="button" aria-label="Şrifti böyüt">A+</button>
+          <button class="icon-btn ${state.examNight ? "active" : ""}" id="btn-night" type="button" title="İmtahan Gecəsi Rejimi" aria-label="İmtahan Gecəsi Rejimi">${ICONS.spark}</button>
+          <button class="icon-btn" id="btn-theme" type="button" aria-label="Mövzu">${state.theme === "dark" ? ICONS.sun : ICONS.moon}</button>
+        </div>
+      </nav>
+
+      <article class="read-wrap" id="swipe-area">
+        <header class="q-header">
+          <div class="q-kicker">
+            <span class="rule-tag">${RULE_AZ[q.rule]}</span>
+            <span>${esc(q.sec_az)}</span>
+          </div>
+          <h1 class="q-title-en"><span class="q-title-num">${String(q.id).padStart(2, "0")}.</span>${esc(q.en)}</h1>
+          <div class="q-title-az">${esc(q.az)}</div>
+        </header>
+
+        <div class="mode-panel">
+          <div class="mode-row">
+            <span class="mode-lbl">Üslub</span>
+            <div class="seg-group">
+              <button class="seg-btn ${state.styleMode === "ac" ? "active" : ""}" type="button" data-style="ac">Akademik</button>
+              <button class="seg-btn ${state.styleMode === "ez" ? "active" : ""}" type="button" data-style="ez">Asan (Bəndli)</button>
+              <button class="seg-btn ${state.styleMode === "facts" ? "active" : ""}" type="button" data-style="facts">Faktlar</button>
+            </div>
+          </div>
+          ${state.styleMode !== "facts" ? `
+          <div class="mode-row">
+            <span class="mode-lbl">Həcm</span>
+            <div class="seg-group">
+              <button class="seg-btn ${state.sizeMode === "norm" ? "active" : ""}" type="button" data-size="norm">Normal (Qısa)</button>
+              <button class="seg-btn ${state.sizeMode === "ext" ? "active" : ""}" type="button" data-size="ext">Geniş (Tam)</button>
+            </div>
+          </div>` : ""}
+        </div>
+
+        ${!state.hintClosed ? `
+        <div class="tap-hint" id="tap-hint">
+          <span>İpucu: İstənilən ingilis sözünün üstünə <b>2 dəfə toxunun</b> — AZ mənası və tələffüzü çıxacaq.</span>
+          <button type="button" id="close-hint">Başa düşdüm</button>
+        </div>` : ""}
+
+        <div class="article-body ${state.examNight ? "exam-night" : ""}" id="article-body">
+          ${bodyHtml}
+        </div>
+
+        <aside class="vocab-foot">
+          <div class="vocab-foot-h">Əsas Lüğət</div>
+          ${vocabHtml}
+        </aside>
+
+        <button class="done-btn ${isDone ? "is-done" : ""}" id="btn-done" type="button">
+          ${isDone ? ICONS.check + " Oxunub (geri al)" : "Oxudum ✓"}
+        </button>
+
+        ${relHtml}
+
+        <div class="pager">
+          <button class="pager-btn" id="btn-prev" type="button" ${prevId ? "" : "disabled"}>‹ Əvvəlki</button>
+          <button class="pager-btn" id="btn-next" type="button" ${nextId ? "" : "disabled"}>Sonrakı ›</button>
+        </div>
+
+        <div class="lic-foot">
+          <span>Mənbə: ${esc(q.source)}</span>
+          <span>${state.lic ? "Lisenziya: " + esc(state.lic) : "Nümunə versiya"}</span>
+        </div>
+      </article>
+    `;
+
+    window.scrollTo(0, 0);
+
+    // Controls
+    document.getElementById("btn-fminus").onclick = () => { if (state.fontIdx > 0) { state.fontIdx--; applyFont(); } };
+    document.getElementById("btn-fplus").onclick = () => { if (state.fontIdx < FONT_SIZES.length - 1) { state.fontIdx++; applyFont(); } };
+    document.getElementById("btn-theme").onclick = () => { state.theme = state.theme === "dark" ? "light" : "dark"; applyTheme(); renderQuestion(id); };
+    document.getElementById("btn-night").onclick = () => {
+      state.examNight = !state.examNight;
+      localStorage.setItem(PREFIX + "examNight", state.examNight ? "1" : "0");
+      document.getElementById("btn-night").classList.toggle("active", state.examNight);
+      document.getElementById("article-body").classList.toggle("exam-night", state.examNight);
+    };
+    const $ch = document.getElementById("close-hint");
+    if ($ch) $ch.onclick = () => { state.hintClosed = true; localStorage.setItem(PREFIX + "hintClosed", "1"); document.getElementById("tap-hint").remove(); };
+
+    $app.querySelectorAll("[data-style]").forEach((b) => {
+      b.onclick = () => {
+        state.styleMode = b.dataset.style;
+        localStorage.setItem(PREFIX + "style", state.styleMode);
+        renderQuestion(id);
+      };
+    });
+    $app.querySelectorAll("[data-size]").forEach((b) => {
+      b.onclick = () => {
+        state.sizeMode = b.dataset.size;
+        localStorage.setItem(PREFIX + "size", state.sizeMode);
+        renderQuestion(id);
+      };
+    });
+
+    document.getElementById("btn-done").onclick = () => {
+      if (state.read.has(id)) state.read.delete(id);
+      else state.read.add(id);
+      saveJSON("read", Array.from(state.read));
+      renderQuestion(id);
+    };
+
+    if (prevId) document.getElementById("btn-prev").onclick = () => { location.hash = goHref(prevId); };
+    if (nextId) document.getElementById("btn-next").onclick = () => { location.hash = goHref(nextId); };
+
+    // Double-click (desktop) & double-tap (mobile) word popover
+    const $body = document.getElementById("article-body");
+    $body.addEventListener("dblclick", (e) => {
+      const sel = (window.getSelection() || "").toString().trim();
+      const word = sel || extractWordAtPoint(e.clientX, e.clientY);
+      const hit = lookupWord(word, q);
+      if (hit) showPopover(hit);
+    });
+
+    let lastTapTime = 0, lastTapX = 0, lastTapY = 0;
+    $body.addEventListener("touchend", (e) => {
+      if (e.changedTouches.length !== 1) return;
+      const t = e.changedTouches[0];
+      const now = Date.now();
+      if (now - lastTapTime < 340 && Math.abs(t.clientX - lastTapX) < 35 && Math.abs(t.clientY - lastTapY) < 35) {
+        const word = extractWordAtPoint(t.clientX, t.clientY);
+        const hit = lookupWord(word, q);
+        if (hit) showPopover(hit);
+        lastTapTime = 0;
+      } else {
+        lastTapTime = now; lastTapX = t.clientX; lastTapY = t.clientY;
+      }
+    }, { passive: true });
+
+    // Horizontal swipe navigation
+    let sx = 0, sy = 0;
+    const $sw = document.getElementById("swipe-area");
+    $sw.addEventListener("touchstart", (e) => { if (e.touches.length === 1) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; } }, { passive: true });
+    $sw.addEventListener("touchend", (e) => {
+      if (e.changedTouches.length !== 1) return;
+      const dx = e.changedTouches[0].clientX - sx;
+      const dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) > 78 && Math.abs(dy) < 48) {
+        if (dx < 0 && nextId) location.hash = goHref(nextId);
+        else if (dx > 0 && prevId) location.hash = goHref(prevId);
+      }
+    }, { passive: true });
+  }
+
+  function renderUnlock(nextId) {
+    hidePopover();
+    const waText = encodeURIComponent("Salam! ADU English & American Literature 2026/2027 (75 Sual) tam elektron versiya üçün giriş kodu əldə etmək istəyirəm.");
+    const waHref = WA_NUMBER ? `https://wa.me/${WA_NUMBER}?text=${waText}` : `https://wa.me/?text=${waText}`;
+
+    $app.innerHTML = `
+      <nav class="read-bar">
+        <div class="read-left">
+          <a class="icon-btn" href="#/" aria-label="Geri">${ICONS.back}</a>
+          <span class="read-pos">Tam Versiya</span>
+        </div>
+        <button class="icon-btn" id="btn-theme" type="button">${state.theme === "dark" ? ICONS.sun : ICONS.moon}</button>
+      </nav>
+      <main class="card-screen">
+        <div class="panel-card">
+          <h1>Giriş kodunu daxil edin</h1>
+          <p>Bu sual tam versiyadadır. 75 sualın hamısını (Akademik + Asan bəndli + Normal/Geniş + Oflayn rejim) açmaq üçün sizə verilən 8 simvolluq kodu yazın.</p>
+          <form id="unlock-form">
+            <input id="code-in" class="code-input" type="text" maxlength="10" placeholder="XXXX-XXXX" autocomplete="off" spellcheck="false" required>
+            <div id="code-err" class="err-msg" hidden></div>
+            <button id="code-btn" class="primary-btn" type="submit">75 Sualı Aç</button>
+          </form>
+          <a class="secondary-btn" href="${waHref}" target="_blank" rel="noopener">Tam versiyanı əldə etmək üçün yazın (WhatsApp)</a>
+          <a class="secondary-btn" href="#/q/1">Pulsuz 4 nümunə suala bax (#01, #06, #43, #67)</a>
+        </div>
+      </main>
+    `;
+
+    document.getElementById("btn-theme").onclick = () => { state.theme = state.theme === "dark" ? "light" : "dark"; applyTheme(); renderUnlock(nextId); };
+    const $in = document.getElementById("code-in");
+    $in.addEventListener("input", () => {
+      const v = $in.value.replace(/[^a-zA-Z0-9]/g, "").toUpperCase().slice(0, 8);
+      $in.value = v.length > 4 ? v.slice(0, 4) + "-" + v.slice(4) : v;
+    });
+
+    document.getElementById("unlock-form").onsubmit = async (e) => {
+      e.preventDefault();
+      const $err = document.getElementById("code-err");
+      const $btn = document.getElementById("code-btn");
+      $err.hidden = true;
+      $btn.disabled = true;
+      $btn.textContent = "Yoxlanılır…";
+      try {
+        await unlockWithCode($in.value);
+        location.hash = nextId ? "#/q/" + nextId : "#/";
+      } catch (err) {
+        $err.textContent = err.message || "Xəta baş verdi.";
+        $err.hidden = false;
+        $btn.disabled = false;
+        $btn.textContent = "75 Sualı Aç";
+      }
+    };
+  }
+
+  function renderAbout() {
+    hidePopover();
+    $app.innerHTML = `
+      <nav class="read-bar">
+        <div class="read-left">
+          <a class="icon-btn" href="#/" aria-label="Geri">${ICONS.back}</a>
+          <span class="read-pos">Haqqında &amp; Quraşdırma</span>
+        </div>
+        <button class="icon-btn" id="btn-theme" type="button">${state.theme === "dark" ? ICONS.sun : ICONS.moon}</button>
+      </nav>
+      <main class="card-screen">
+        <div class="panel-card">
+          <h1>Ana Ekrana Əlavə Et (Tətbiq kimi)</h1>
+          <p>Bu vəsaiti telefonun ana ekranına əlavə etdikdən sonra internet olmadan da (metroda, universitetdə) tam sürətlə işləyir.</p>
+          ${state.deferredPrompt ? '<button id="btn-install" class="primary-btn" style="margin-bottom:12px;">Ana ekrana əlavə et</button>' : ""}
+          <div class="step-box"><b>Android (Chrome):</b> Sağ üst menyu (⋮) → <b>"Ana ekrana əlavə et"</b> / <b>"Tətbiqi quraşdır"</b>.</div>
+          <div class="step-box"><b>iPhone (Safari):</b> Aşağıdakı <b>Paylaş (↑)</b> düyməsi → <b>"Ana Ekrana Əlavə Et"</b> → <b>"Əlavə et"</b>.</div>
+          <div class="step-box"><b>Çap &amp; Mobil PDF-lər:</b> Bu elektron versiyanın eyni məzmunlu 92 səhifəlik A4 Çap və 218 səhifəlik Mobil PDF versiyaları da mövcuddur.</div>
+          <p style="font-size:12.5px;color:var(--muted);margin-top:10px;">Versiya ${APP_VERSION} · ${state.lic ? "Aktiv lisenziya: " + esc(state.lic) : "Nümunə rejim (4/75 sual açıq)"}</p>
+          <button id="btn-reset" class="secondary-btn" type="button">Oxunma irəliləyişini sıfırla</button>
+        </div>
+      </main>
+    `;
+    document.getElementById("btn-theme").onclick = () => { state.theme = state.theme === "dark" ? "light" : "dark"; applyTheme(); renderAbout(); };
+    const $inst = document.getElementById("btn-install");
+    if ($inst) $inst.onclick = async () => {
+      state.deferredPrompt.prompt();
+      await state.deferredPrompt.userChoice;
+      state.deferredPrompt = null;
+      renderAbout();
+    };
+    document.getElementById("btn-reset").onclick = () => {
+      state.read.clear();
+      saveJSON("read", []);
+      location.hash = "#/";
+    };
+  }
+
+  function route() {
+    const h = location.hash || "#/";
+    if (h.startsWith("#/q/")) {
+      const id = parseInt(h.slice(4), 10);
+      if (id >= 1 && id <= 75) return renderQuestion(id);
+    }
+    if (h.startsWith("#/unlock")) {
+      const m = h.match(/next=(\d+)/);
+      return renderUnlock(m ? parseInt(m[1], 10) : null);
+    }
+    if (h.startsWith("#/about")) return renderAbout();
+    return renderHome();
+  }
+
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    state.deferredPrompt = e;
+  });
+
+  async function init() {
+    applyTheme();
+    applyFont();
+    try {
+      const [idxR, freeR, relR, glossR] = await Promise.all([
+        fetch("./data/index.json"),
+        fetch("./data/free.json"),
+        fetch("./data/related.json"),
+        fetch("./data/glossary.json"),
+      ]);
+      state.index = await idxR.json();
+      state.free = await freeR.json();
+      state.related = await relR.json();
+      state.glossary = await glossR.json();
+      await restoreUnlockIfSaved();
+      window.addEventListener("hashchange", route);
+      route();
+    } catch (err) {
+      $app.innerHTML = `<div class="empty-state">Məlumat yüklənərkən xəta baş verdi. Zəhmət olmasa səhifəni yeniləyin.</div>`;
+    }
+
+    if ("serviceWorker" in navigator) {
+      try {
+        const reg = await navigator.serviceWorker.register("./sw.js");
+        reg.addEventListener("updatefound", () => {
+          const nw = reg.installing;
+          if (!nw) return;
+          nw.addEventListener("statechange", () => {
+            if (nw.state === "installed" && navigator.serviceWorker.controller) {
+              const $t = document.getElementById("update-toast");
+              $t.hidden = false;
+              document.getElementById("update-btn").onclick = () => {
+                nw.postMessage({ type: "SKIP_WAITING" });
+                location.reload();
+              };
+            }
+          });
+        });
+      } catch {}
+    }
+  }
+
+  init();
+})();
