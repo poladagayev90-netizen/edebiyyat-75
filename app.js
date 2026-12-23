@@ -30,7 +30,7 @@
     read: new Set(loadJSON("read", [])),
     last: Number(localStorage.getItem(PREFIX + "last") || 0),
     fontIdx: Number(localStorage.getItem(PREFIX + "font") || 1),
-    theme: localStorage.getItem(PREFIX + "theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"),
+    theme: localStorage.getItem(PREFIX + "theme") || "light",
     styleMode: localStorage.getItem(PREFIX + "style") || "ac",     // ac | ez | facts
     sizeMode: localStorage.getItem(PREFIX + "size") || "ext",      // norm | ext
     examNight: localStorage.getItem(PREFIX + "examNight") === "1",
