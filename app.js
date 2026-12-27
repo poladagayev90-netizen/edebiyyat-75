@@ -787,20 +787,40 @@
     };
   }
 
+  function trackPage(path, title) {
+    let tries = 0;
+    const send = () => {
+      if (window.goatcounter && typeof window.goatcounter.count === "function") {
+        try { window.goatcounter.count({ path, title: title || document.title }); } catch {}
+      } else if (tries < 20) {
+        tries++;
+        setTimeout(send, 200);
+      }
+    };
+    send();
+  }
+
   function route() {
     const h = location.hash || "#/";
     if (h.startsWith("#/q/")) {
       const id = parseInt(h.slice(4), 10);
       if (id >= 1 && id <= 75) {
         document.body.classList.add("is-reading");
+        const q = getQuestion(id);
+        trackPage(`/edebiyyat-75/q/${String(id).padStart(2, "0")}`, q ? `Q${String(id).padStart(2, "0")}: ${q.en}` : `Q${id}`);
         return renderQuestion(id);
       }
     }
     document.body.classList.remove("is-reading");
     if (h.startsWith("#/unlock")) {
+      trackPage("/edebiyyat-75/", "Ədəbiyyat 75 — Mündəricat");
       return renderHome();
     }
-    if (h.startsWith("#/about")) return renderAbout();
+    if (h.startsWith("#/about")) {
+      trackPage("/edebiyyat-75/about", "Ədəbiyyat 75 — Haqqında");
+      return renderAbout();
+    }
+    trackPage("/edebiyyat-75/", "Ədəbiyyat 75 — Mündəricat");
     return renderHome();
   }
 
