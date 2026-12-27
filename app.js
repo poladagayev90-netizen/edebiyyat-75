@@ -278,13 +278,13 @@
         <div class="desk-side-head">
           <div class="head-row">
             <a href="#/">
-              <div class="brand-kicker">ADU · 2026/2027 ${unlockedAll ? "· TAM" : "· 5/75"}</div>
+              <div class="brand-kicker">ADU · 2026/2027 · 75/75 AÇIQ</div>
               <div class="brand-title">Ədəbiyyat 75</div>
             </a>
             <a class="icon-btn" href="#/about" title="Haqqında">${ICONS.info}</a>
           </div>
           <div class="prog-wrap" style="margin-top:10px;">
-            <div class="prog-meta"><span><b>${doneCount}/75</b> (${pct}%)</span><span>${unlockedAll ? esc(state.lic) : '<a href="#/unlock" style="color:var(--accent);font-weight:700;">Kodu yaz →</a>'}</span></div>
+            <div class="prog-meta"><span><b>${doneCount}/75</b> (${pct}%)</span><span>Tam açıq</span></div>
             <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
           </div>
         </div>
@@ -409,7 +409,7 @@
       <header class="home-head">
         <div class="head-row">
           <div>
-            <div class="brand-kicker">ADU · 2026/2027 ${unlockedAll ? "· TAM VERSİYA" : "· NÜMUNƏ (5/75)"}</div>
+            <div class="brand-kicker">ADU · 2026/2027 · TAM AÇIQ (75/75)</div>
             <h1 class="brand-title">English &amp; American Literature</h1>
           </div>
           <div class="head-tools">
@@ -420,7 +420,7 @@
         <div class="prog-wrap">
           <div class="prog-meta">
             <span><b>${doneCount} / 75</b> oxundu (${pct}%)</span>
-            <span>${unlockedAll ? "Lisenziya: " + esc(state.lic) : '<a href="#/unlock" style="color:var(--accent);font-weight:700;">Tam versiyanı aç →</a>'}</span>
+            <span>Bütün suallar açıqdır</span>
           </div>
           <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
         </div>
@@ -604,7 +604,7 @@
 
         <div class="lic-foot">
           <span>Mənbə: ${esc(q.source)}</span>
-          <span>${state.lic ? "Lisenziya: " + esc(state.lic) : "Nümunə versiya"}</span>
+          <span>Açıq versiya</span>
         </div>
       </article>
       </div>
@@ -798,8 +798,7 @@
     }
     document.body.classList.remove("is-reading");
     if (h.startsWith("#/unlock")) {
-      const m = h.match(/next=(\d+)/);
-      return renderUnlock(m ? parseInt(m[1], 10) : null);
+      return renderHome();
     }
     if (h.startsWith("#/about")) return renderAbout();
     return renderHome();
