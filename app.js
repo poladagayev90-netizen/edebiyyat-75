@@ -16,6 +16,7 @@
     check: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
     chev: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>',
     spark: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+    image: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>',
     sidebar: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>',
   };
 
@@ -28,6 +29,7 @@
     unlocked: {},
     related: {},
     glossary: {},
+    visuals: {},
     read: new Set(loadJSON("read", [])),
     last: Number(localStorage.getItem(PREFIX + "last") || 0),
     fontIdx: Number(localStorage.getItem(PREFIX + "font") || 1),
@@ -35,6 +37,7 @@
     styleMode: localStorage.getItem(PREFIX + "style") || "ac",     // ac | ez | facts
     sizeMode: localStorage.getItem(PREFIX + "size") || "ext",      // norm | ext
     examNight: localStorage.getItem(PREFIX + "examNight") === "1",
+    visualsOn: localStorage.getItem(PREFIX + "visuals") !== "0",
     sideHidden: localStorage.getItem(PREFIX + "sideHidden") === "1",
     hintClosed: localStorage.getItem(PREFIX + "hintClosed") === "1",
     lic: localStorage.getItem(PREFIX + "lic") || "",
@@ -466,6 +469,104 @@
     });
   }
 
+  function renderVisualsAfter(qId, secIdx) {
+    const items = (state.visuals[String(qId)] || []).filter((v) => v.afterSection === secIdx);
+    if (!items.length) return "";
+    return items.map((v) => {
+      if (v.type === "image") {
+        return `
+          <figure class="vis-card" data-vis>
+            <div class="vis-img-wrap" data-lb-src="${esc(v.src)}" data-lb-title="${esc(v.title)}" data-lb-text="${esc(v.caption)}">
+              <img src="${esc(v.src)}" alt="${esc(v.title)}" loading="lazy" decoding="async">
+              <span class="vis-zoom-pill">Böyüt ⤢</span>
+            </div>
+            <figcaption class="vis-cap">
+              <div class="vis-title">${esc(v.title)}</div>
+              <div class="vis-text">${esc(v.caption)}</div>
+              ${v.credit ? `<div class="vis-credit">${esc(v.credit)}</div>` : ""}
+            </figcaption>
+          </figure>`;
+      }
+      if (v.type === "diagram" && v.kind === "timeline") {
+        return `
+          <div class="vis-card vis-diagram" data-vis>
+            <div class="vis-diag-head">
+              <div class="vis-diag-kicker">VİZUAL XƏRİTƏ</div>
+              <div class="vis-diag-title">${esc(v.title)}</div>
+              ${v.subtitle ? `<div class="vis-diag-sub">${esc(v.subtitle)}</div>` : ""}
+            </div>
+            <div class="vis-timeline">
+              ${v.items.map((it) => `
+                <div class="vis-tl-item">
+                  <div class="vis-tl-top">
+                    <span class="vis-tl-era">${esc(it.era)}</span>
+                    <span class="vis-tl-lbl">${esc(it.label)}</span>
+                  </div>
+                  <div class="vis-tl-note">${esc(it.note)}</div>
+                </div>`).join("")}
+            </div>
+          </div>`;
+      }
+      if (v.type === "diagram" && v.kind === "comparison") {
+        return `
+          <div class="vis-card vis-diagram" data-vis>
+            <div class="vis-diag-head">
+              <div class="vis-diag-kicker">MÜQAYİSƏ KARTI</div>
+              <div class="vis-diag-title">${esc(v.title)}</div>
+              ${v.subtitle ? `<div class="vis-diag-sub">${esc(v.subtitle)}</div>` : ""}
+            </div>
+            <div class="vis-comp-grid">
+              ${v.columns.map((col) => `
+                <div class="vis-comp-col" data-color="${esc(col.color || "accent")}">
+                  <div class="vis-comp-badge">${esc(col.badge)}</div>
+                  <ul class="vis-comp-list">${col.items.map((li) => `<li>${esc(li)}</li>`).join("")}</ul>
+                </div>`).join("")}
+            </div>
+          </div>`;
+      }
+      return "";
+    }).join("");
+  }
+
+  function wireVisuals() {
+    const cards = $app.querySelectorAll(".vis-card[data-vis]");
+    if (!cards.length) return;
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          if (en.isIntersecting) {
+            en.target.classList.add("is-visible");
+            io.unobserve(en.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: "0px 0px -24px 0px" });
+      cards.forEach((c) => io.observe(c));
+    } else {
+      cards.forEach((c) => c.classList.add("is-visible"));
+    }
+
+    const $lb = document.getElementById("img-lightbox");
+    const $lbImg = document.getElementById("lb-img");
+    const $lbTitle = document.getElementById("lb-title");
+    const $lbText = document.getElementById("lb-text");
+    const $lbClose = document.getElementById("lb-close");
+    if (!$lb) return;
+
+    const closeLb = () => { $lb.hidden = true; };
+    $app.querySelectorAll(".vis-img-wrap[data-lb-src]").forEach((el) => {
+      el.onclick = () => {
+        $lbImg.src = el.dataset.lbSrc;
+        $lbImg.alt = el.dataset.lbTitle || "";
+        $lbTitle.textContent = el.dataset.lbTitle || "";
+        $lbText.textContent = el.dataset.lbText || "";
+        $lb.hidden = false;
+      };
+    });
+    $lbClose.onclick = closeLb;
+    $lb.onclick = (e) => { if (e.target === $lb) closeLb(); };
+    document.onkeydown = (e) => { if (e.key === "Escape" && !$lb.hidden) closeLb(); };
+  }
+
   function renderQuestion(id) {
     hidePopover();
     const q = getQuestion(id);
@@ -489,19 +590,19 @@
         </section>`).join("");
     } else if (state.styleMode === "ez") {
       const list = state.sizeMode === "norm" ? q.views.ez_norm : q.views.ez_ext;
-      bodyHtml = list.map((sec) => `
+      bodyHtml = list.map((sec, idx) => `
         <section class="sec-block">
           <h2 class="sec-heading">${esc(sec.h)}</h2>
           <ul class="sec-bullets">${sec.b.map((li) => `<li>${li}</li>`).join("")}</ul>
-        </section>`).join("");
+        </section>${renderVisualsAfter(id, idx)}`).join("");
     } else {
       const list = state.sizeMode === "norm" ? q.views.ac_norm : q.views.ac_ext;
-      bodyHtml = list.map((sec) => `
+      bodyHtml = list.map((sec, idx) => `
         <section class="sec-block">
           <h2 class="sec-heading">${esc(sec.h)}</h2>
           <p class="sec-para">${sec.p}</p>
           ${sec.ul && sec.ul.length ? `<ul class="sec-bullets">${sec.ul.map((li) => `<li>${li}</li>`).join("")}</ul>` : ""}
-        </section>`).join("");
+        </section>${renderVisualsAfter(id, idx)}`).join("");
     }
 
     const vocabHtml = q.vocab.map(([enW, azW]) =>
@@ -545,6 +646,7 @@
         <div class="read-tools">
           <button class="icon-btn" id="btn-fminus" type="button" aria-label="Şrifti kiçilt">A−</button>
           <button class="icon-btn" id="btn-fplus" type="button" aria-label="Şrifti böyüt">A+</button>
+          ${(state.visuals[String(id)] && state.visuals[String(id)].length) ? `<button class="icon-btn ${state.visualsOn ? "active" : ""}" id="btn-vis" type="button" title="Vizualları göstər/gizlət" aria-label="Vizualları göstər/gizlət">${ICONS.image}</button>` : ""}
           <button class="icon-btn ${state.examNight ? "active" : ""}" id="btn-night" type="button" title="İmtahan Gecəsi Rejimi" aria-label="İmtahan Gecəsi Rejimi">${ICONS.spark}</button>
           <button class="icon-btn" id="btn-theme" type="button" aria-label="Mövzu">${state.theme === "dark" ? ICONS.sun : ICONS.moon}</button>
         </div>
@@ -587,7 +689,7 @@
 
         ${q.intro_ref ? `<div class="q-intro-tip">Giriş üçün əvvəlki sualdan (<a href="${goHref(q.intro_ref)}">#${String(q.intro_ref).padStart(2, "0")}</a>) müəllif haqqında 1–2 cümlə götürə bilərsən.</div>` : ""}
 
-        <div class="article-body ${state.examNight ? "exam-night" : ""}" id="article-body">
+        <div class="article-body ${state.examNight ? "exam-night" : ""} ${state.visualsOn ? "" : "visuals-off"}" id="article-body">
           ${bodyHtml}
         </div>
 
@@ -610,10 +712,19 @@
       </div>
     `;
     wireDesktopSidebar(id, () => renderQuestion(id));
+    wireVisuals();
 
     window.scrollTo(0, 0);
 
     // Controls
+    const $bv = document.getElementById("btn-vis");
+    if ($bv) $bv.onclick = () => {
+      state.visualsOn = !state.visualsOn;
+      localStorage.setItem(PREFIX + "visuals", state.visualsOn ? "1" : "0");
+      $bv.classList.toggle("active", state.visualsOn);
+      document.getElementById("article-body").classList.toggle("visuals-off", !state.visualsOn);
+      if (state.visualsOn) wireVisuals();
+    };
     const $bs = document.getElementById("btn-side");
     if ($bs) $bs.onclick = () => {
       state.sideHidden = !state.sideHidden;
@@ -860,16 +971,20 @@
     applyFont();
     startSnow();
     try {
-      const [idxR, freeR, relR, glossR] = await Promise.all([
+      const [idxR, freeR, relR, glossR, visR] = await Promise.all([
         fetch("./data/index.json"),
         fetch("./data/free.json"),
         fetch("./data/related.json"),
         fetch("./data/glossary.json"),
+        fetch("./data/visuals.json").catch(() => null),
       ]);
       state.index = await idxR.json();
       state.free = await freeR.json();
       state.related = await relR.json();
       state.glossary = await glossR.json();
+      if (visR && visR.ok) {
+        try { state.visuals = await visR.json(); } catch {}
+      }
       await restoreUnlockIfSaved();
       window.addEventListener("hashchange", route);
       route();

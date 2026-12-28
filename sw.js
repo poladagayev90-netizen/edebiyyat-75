@@ -1,9 +1,9 @@
-const CACHE_NAME = "adu75-v14";
+const CACHE_NAME = "adu75-v15";
 const PRECACHE = [
   "./",
   "./index.html",
-  "./app.css?v=14",
-  "./app.js?v=14",
+  "./app.css?v=15",
+  "./app.js?v=15",
   "./manifest.webmanifest?v=10",
   "./icons/aul-logo.svg",
   "./icons/icon-192.png?v=10",
@@ -15,6 +15,7 @@ const PRECACHE = [
   "./data/keys.json",
   "./data/related.json",
   "./data/glossary.json",
+  "./data/visuals.json",
 ];
 
 self.addEventListener("install", (e) => {

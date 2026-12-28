@@ -1,0 +1,191 @@
+{
+  "1": [
+    {
+      "afterSection": 0,
+      "type": "diagram",
+      "kind": "timeline",
+      "title": "Orta Əsrlər İngilis Ədəbiyyatının Zaman Xətti",
+      "subtitle": "Təxminən 10 əsrlik inkişaf (V–XV əsrlər)",
+      "items": [
+        { "era": "V–XI əsr", "label": "Anglo-Saxon (Old English)", "note": "Beowulf, Caedmon, Bede, Alfred the Great" },
+        { "era": "1066", "label": "Norman İşğalı", "note": "Battle of Hastings — 3 dil: Norman-French, Latin, Anglo-Saxon" },
+        { "era": "XIV əsr", "label": "Middle English & Chaucer", "note": "The Canterbury Tales, London dialekti, realizmin əsası" },
+        { "era": "XV əsr", "label": "Malory & Xalq Balladaları", "note": "King Arthur (Le Morte d'Arthur) və Robin Hood balladaları" }
+      ]
+    },
+    {
+      "afterSection": 2,
+      "type": "image",
+      "src": "./img/q01_bayeux.webp",
+      "title": "Bayeux Tapestry — 1066 Hastinqs Döyüşü",
+      "caption": "1066-cı ildə Norman hersoqu Uilyamın İngiltərəni fəthini təsvir edən 70 metrlik tarixi tikmə. Bu hadisə İngilis dilinə və ədəbiyyatına fransız təsirini gətirdi.",
+      "credit": "Bayeux Museum · Public Domain"
+    }
+  ],
+  "2": [
+    {
+      "afterSection": 3,
+      "type": "image",
+      "src": "./img/q02_bede.webp",
+      "title": "Venerable Bede — İngilis Tarixinin Atası",
+      "caption": "Bede-nin «The History of the English Church» əsəri İngiltərənin ilk tarixi sayılır (Latın dilində yazılıb, sonra Alfred tərəfindən ingiliscəyə tərcümə edilib).",
+      "credit": "Medieval Manuscript · Public Domain"
+    },
+    {
+      "afterSection": 4,
+      "type": "image",
+      "src": "./img/q02_alfred.webp",
+      "title": "Kral Böyük Alfred (849–901)",
+      "caption": "İngilis nəsrinin əsasını qoyan kral: ilk məktəbləri açdı, Bede-nin əsərini tərcümə etdi və «Anglo-Saxon Chronicle» salnaməsini başlatdı.",
+      "credit": "Winchester Statue · Wikimedia Commons"
+    }
+  ],
+  "3": [
+    {
+      "afterSection": 0,
+      "type": "image",
+      "src": "./img/q03_beowulf_ms.webp",
+      "title": "«Beowulf»-un Yeganə Orijinal Əlyazması",
+      "caption": "X əsrin sonu – XI əsrin əvvəlinə aid yeganə əlyazma (Cotton Vitellius A.xv). 1731-ci il yanğınından sağ çıxıb, bu gün British Library-də saxlanılır.",
+      "credit": "British Library · Public Domain"
+    },
+    {
+      "afterSection": 1,
+      "type": "image",
+      "src": "./img/q03_sutton_hoo.webp",
+      "title": "Sutton Hoo Döyüşçü Dəbilqəsi (VII əsr)",
+      "caption": "«Beowulf» poemasının yarandığı dövrün real Anglo-Saxon kral döyüşçü dəbilqəsi. Poemada təsvir olunan şərəf, qılınc və qala mədəniyyətinin canlı sübutudur.",
+      "credit": "British Museum · Wikimedia Commons"
+    },
+    {
+      "afterSection": 2,
+      "type": "image",
+      "src": "./img/q03_beowulf_dragon.webp",
+      "title": "Beowulf-un Əjdaha ilə Son Döyüşü",
+      "caption": "Poemanın 2-ci hissəsi: 50 il kral olmuş qoca Beowulf xalqını qorumaq üçün od püskürən əjdaha ilə döyüşür; yanında yalnız sadiq döyüşçü Wiglaf qalır.",
+      "credit": "J. R. Skelton (1908) · Public Domain"
+    }
+  ],
+  "4": [
+    {
+      "afterSection": 0,
+      "type": "image",
+      "src": "./img/q01_bayeux.webp",
+      "title": "1066 Norman Fəthi — Feodalizmin Başlanğıcı",
+      "caption": "Hastinqs döyüşündən sonra Norman baronları torpaqları ələ keçirdi və ingilis kəndlilərini təhkimli (serf) etdi.",
+      "credit": "Bayeux Tapestry · Public Domain"
+    },
+    {
+      "afterSection": 1,
+      "type": "diagram",
+      "kind": "comparison",
+      "title": "İngiltərədə 3 Dil və «Heyvan vs. Ət» Qaydası",
+      "subtitle": "İmtahanda ən çox soruşulan Norman dövrü faktı",
+      "columns": [
+        {
+          "badge": "Anglo-Saxon (Xalq)",
+          "color": "warm",
+          "items": ["Sıravi kəndlilərin dili", "Canlı heyvan adları: ox, calf, sheep", "Dilin əsas qrammatik bazası qaldı"]
+        },
+        {
+          "badge": "Norman-French (Zadəgan)",
+          "color": "accent",
+          "items": ["Saray, məhkəmə və rəsmi dil", "Süfrədəki ət adları: beef, veal, mutton", "Hüquq, ordu, hökumət sözləri"]
+        },
+        {
+          "badge": "Latin (Kilsə & Elm)",
+          "color": "neutral",
+          "items": ["Rahiblər və monastırlar", "Universitetlər (Oxford 1168, Cambridge 1209)", "Dini və elmi yazılar"]
+        }
+      ]
+    }
+  ],
+  "5": [
+    {
+      "afterSection": 0,
+      "type": "image",
+      "src": "./img/q05_arthur_roundtable.webp",
+      "title": "Kral Artur və Dəyirmi Masa Cəngavərləri",
+      "caption": "Dəyirmi Masa (Round Table) bərabərlik rəmzidir — masada heç bir cəngavər digərindən yuxarı başda oturmurdu.",
+      "credit": "14th c. Illumination · Public Domain"
+    },
+    {
+      "afterSection": 1,
+      "type": "image",
+      "src": "./img/q05_excalibur.webp",
+      "title": "Excalibur — Sehrli Qılınc və Gölün Xanımı",
+      "caption": "Malory-nin versiyasında daşdan çıxarılan qılınc Arturun kral olduğunu sübut edir, əsl Excalibur isə Gölün Xanımı (Lady of the Lake) tərəfindən verilir.",
+      "credit": "Classic Illustration · Public Domain"
+    }
+  ],
+  "6": [
+    {
+      "afterSection": 0,
+      "type": "image",
+      "src": "./img/q06_chaucer_portrait.webp",
+      "title": "Geoffrey Chaucer (1340–1400) — Orijinal Portret",
+      "caption": "Ellesmere əlyazmasından (XV əsr) məşhur portret. «İngilis poeziyasının atası» London dialektini ədəbi dilə çevirdi.",
+      "credit": "Ellesmere Manuscript · Public Domain"
+    },
+    {
+      "afterSection": 3,
+      "type": "image",
+      "src": "./img/q06_westminster.webp",
+      "title": "Poets' Corner — Westminster Abbey",
+      "caption": "1400-cü ildə Chaucer Westminster Abbey-də dəfn olunan ilk şair oldu və bu yer sonradan məşhur «Şairlər Guşəsi»nə (Poets' Corner) çevrildi.",
+      "credit": "Westminster Abbey · Wikimedia Commons"
+    }
+  ],
+  "7": [
+    {
+      "afterSection": 1,
+      "type": "image",
+      "src": "./img/q07_canterbury_pilgrims.webp",
+      "title": "Kenterberi Zəvvarları (The Canterbury Pilgrims)",
+      "caption": "Tabard Inn-dən Thomas Becket-in məzarına gedən 31 zəvvar orta əsr İngiltərəsinin bütün təbəqələrini bir araya gətirir.",
+      "credit": "Classic Illustration · Public Domain"
+    },
+    {
+      "afterSection": 2,
+      "type": "diagram",
+      "kind": "comparison",
+      "title": "«The Prologue» — Zəvvarların Kəskin Təzadı",
+      "subtitle": "Chaucer-in realizmi və yumşaq satirası bir baxışda",
+      "columns": [
+        {
+          "badge": "Əsl Əxlaqi İdeallar",
+          "color": "warm",
+          "items": ["Knight — cəsur, təvazökar, nəzakətli", "Poor Parson — kasıb, dürüst, xeyirxah keşiş", "Clerk — bütün pulunu kitablara xərcləyən tələbə"]
+        },
+        {
+          "badge": "Kilsə İkiüzlülüyü (Satira)",
+          "color": "accent",
+          "items": ["Monk — dua yox, ov və ziyafət sevir", "Pardoner — saxta müqəddəs əşyalar satır", "Nun — siçana ağlayır, ac dilənçiyə baxmır"]
+        },
+        {
+          "badge": "Yeni Dövrün Səsi",
+          "color": "neutral",
+          "items": ["Wife of Bath — cəsur, sərbəst, 5 dəfə evlənmiş", "Evlilikdə qadın azadlığını müdafiə edir", "Orta əsr qadın stereotipini qırır"]
+        }
+      ]
+    }
+  ],
+  "8": [
+    {
+      "afterSection": 1,
+      "type": "image",
+      "src": "./img/q08_sherwood.webp",
+      "title": "Şervud Meşəsi — Əfsanəvi «Major Oak»",
+      "caption": "Nottinqem yaxınlığındakı Şervud meşəsi: Norman zülmündən qaçan Robin Hood və onun «Merry Men» dəstəsinin sığınacağı.",
+      "credit": "Sherwood Forest · Wikimedia Commons"
+    },
+    {
+      "afterSection": 2,
+      "type": "image",
+      "src": "./img/q08_robin_hood.webp",
+      "title": "Robin Hood və Şən Dəstəsi (Merry Men)",
+      "caption": "«Varlılardan alıb kasıblara verən» xalq qəhrəmanı — Little John, Friar Tuck və Maid Marian ilə birlikdə Nottinqem şerifinə qarşı.",
+      "credit": "Classic Illustration · Public Domain"
+    }
+  ]
+}

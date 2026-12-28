@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,700;1,7..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./app.css?v=14">
+  <link rel="stylesheet" href="./app.css?v=15">
 </head>
 <body>
   <!-- Festive Winter Splash -->
@@ -46,13 +46,25 @@
     <div id="gloss-def" class="gloss-def"></div>
   </div>
 
+  <!-- Image Zoom Lightbox -->
+  <div id="img-lightbox" class="img-lightbox" role="dialog" aria-modal="true" hidden>
+    <button id="lb-close" class="lb-close" type="button" aria-label="Bağla">✕</button>
+    <figure class="lb-fig">
+      <img id="lb-img" src="" alt="">
+      <figcaption class="lb-cap">
+        <div id="lb-title" class="lb-title"></div>
+        <div id="lb-text" class="lb-text"></div>
+      </figcaption>
+    </figure>
+  </div>
+
   <!-- SW Update Toast -->
   <div id="update-toast" class="update-toast" hidden>
     <span>Yeni versiya hazırdır</span>
     <button id="update-btn" type="button">Yenilə</button>
   </div>
 
-  <script src="./app.js?v=14" defer></script>
+  <script src="./app.js?v=15" defer></script>
   <script data-goatcounter="https://speaklab-adu.goatcounter.com/count" data-goatcounter-settings='{"no_onload":true}' async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
