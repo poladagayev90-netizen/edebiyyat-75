@@ -1,9 +1,9 @@
-const CACHE_NAME = "adu75-v13";
+const CACHE_NAME = "adu75-v14";
 const PRECACHE = [
   "./",
   "./index.html",
-  "./app.css?v=13",
-  "./app.js?v=13",
+  "./app.css?v=14",
+  "./app.js?v=14",
   "./manifest.webmanifest?v=10",
   "./icons/aul-logo.svg",
   "./icons/icon-192.png?v=10",
