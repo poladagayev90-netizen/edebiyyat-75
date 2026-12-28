@@ -524,6 +524,54 @@
             </div>
           </div>`;
       }
+      if (v.type === "diagram" && v.kind === "mindmap") {
+        return `
+          <div class="vis-card vis-diagram" data-vis>
+            <div class="vis-diag-head">
+              <div class="vis-diag-kicker">BEYİN XƏRİTƏSİ (MIND MAP)</div>
+              <div class="vis-diag-title">${esc(v.title)}</div>
+              ${v.subtitle ? `<div class="vis-diag-sub">${esc(v.subtitle)}</div>` : ""}
+            </div>
+            <div class="vis-mm">
+              <div class="vis-mm-hub">${esc(v.hub)}</div>
+              <div class="vis-mm-stem"></div>
+              <div class="vis-mm-grid">
+                ${v.branches.map((b) => `
+                  <div class="vis-mm-node" data-tone="${esc(b.tone || "accent")}">
+                    <div class="vis-mm-node-h">
+                      <span>${esc(b.title)}</span>
+                      ${b.tag ? `<span class="vis-mm-tag">${esc(b.tag)}</span>` : ""}
+                    </div>
+                    <div class="vis-mm-node-p">${esc(b.text)}</div>
+                  </div>`).join("")}
+              </div>
+            </div>
+          </div>`;
+      }
+      if (v.type === "diagram" && v.kind === "split") {
+        const colsClass = v.parts.length >= 3 ? "cols-3" : "cols-2";
+        return `
+          <div class="vis-card vis-diagram" data-vis>
+            <div class="vis-diag-head">
+              <div class="vis-diag-kicker">${esc(v.kicker || "STRUKTUR BÖLGÜSÜ")}</div>
+              <div class="vis-diag-title">${esc(v.title)}</div>
+              ${v.subtitle ? `<div class="vis-diag-sub">${esc(v.subtitle)}</div>` : ""}
+            </div>
+            <div class="vis-split-grid ${colsClass}">
+              ${v.parts.map((pt) => `
+                <div class="vis-split-card" data-tone="${esc(pt.tone || "accent")}">
+                  <div class="vis-split-top">
+                    <span class="vis-split-num">${esc(pt.badge)}</span>
+                    <div>
+                      <div class="vis-split-title">${esc(pt.title)}</div>
+                      ${pt.sub ? `<div class="vis-split-sub">${esc(pt.sub)}</div>` : ""}
+                    </div>
+                  </div>
+                  <ul class="vis-split-list">${pt.items.map((li) => `<li>${esc(li)}</li>`).join("")}</ul>
+                </div>`).join("")}
+            </div>
+          </div>`;
+      }
       return "";
     }).join("");
   }
