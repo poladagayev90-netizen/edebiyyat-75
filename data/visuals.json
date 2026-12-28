@@ -5,7 +5,7 @@
       "type": "diagram",
       "kind": "timeline",
       "title": "Orta Əsrlər İngilis Ədəbiyyatının Zaman Xətti",
-      "subtitle": "Təxminən 10 əsrlik inkişaf (V–XV əsrlər)",
+      "subtitle": "V–XV əsrlər: 10 əsrlik tarixi yol",
       "items": [
         { "era": "V–XI əsr", "label": "Anglo-Saxon (Old English)", "note": "Beowulf, Caedmon, Bede, Alfred the Great" },
         { "era": "1066", "label": "Norman İşğalı", "note": "Battle of Hastings — 3 dil: Norman-French, Latin, Anglo-Saxon" },
@@ -14,91 +14,92 @@
       ]
     },
     {
+      "afterSection": 1,
+      "type": "image",
+      "src": "./img/q03_beowulf_ms.webp",
+      "title": "Anglo-Saxon Poeziyasının Zirvəsi: «Beowulf»",
+      "caption": "Naməlum müəllif tərəfindən yazılmış qəhrəmanlıq eposu — yanında Caedmon (The Paraphrase), Bede (ilk tarix) və Kral Alfred (Anglo-Saxon Chronicle).",
+      "credit": "British Library · Public Domain"
+    },
+    {
       "afterSection": 2,
       "type": "image",
       "src": "./img/q01_bayeux.webp",
-      "title": "Bayeux Tapestry — 1066 Hastinqs Döyüşü",
-      "caption": "1066-cı ildə Norman hersoqu Uilyamın İngiltərəni fəthini təsvir edən 70 metrlik tarixi tikmə. Bu hadisə İngilis dilinə və ədəbiyyatına fransız təsirini gətirdi.",
+      "title": "1066 Norman İşğalı — Bayeux Tapestry",
+      "caption": "Hastinqs döyüşündən sonra Norman-Fransız mədəniyyəti İngiltərəyə cəngavər romanlarını (romances) və Kral Artur əfsanələrini gətirdi.",
       "credit": "Bayeux Museum · Public Domain"
     },
     {
       "afterSection": 3,
+      "type": "image",
+      "src": "./img/q06_chaucer_portrait.webp",
+      "title": "Geoffrey Chaucer & Robin Hood Balladaları",
+      "caption": "Chaucer «The Canterbury Tales» ilə ingilis realizminin əsasını qoydu; sadə xalq isə Robin Hood balladalarını nəsildən-nəslə ötürdü.",
+      "credit": "Ellesmere Manuscript · Public Domain"
+    },
+    {
+      "afterSection": 4,
       "type": "diagram",
       "kind": "mindmap",
       "title": "Orta Əsrlər Ədəbiyyatının 4 Əsas Sütunu",
-      "subtitle": "İmtahanda 1-ci sualı 10 saniyəyə xatırlamaq üçün beyin xəritəsi",
-      "hub": "MIDDLE AGES LITERATURE",
+      "subtitle": "Sual 01-i 10 saniyəyə yadda saxla",
+      "hub": "MIDDLE AGES",
       "branches": [
-        { "title": "Anglo-Saxon Epik & Dini", "tag": "V–XI əsr", "tone": "amber", "text": "Beowulf (qəhrəmanlıq), Caedmon (The Paraphrase), Bede (ilk tarix), Kral Alfred (nəsr)." },
-        { "title": "Norman Cəngavər Romanları", "tag": "XII–XV əsr", "tone": "indigo", "text": "Fransız təsiri: Kral Artur, Dəyirmi Masa, Thomas Malory (1485)." },
-        { "title": "Geoffrey Chaucer", "tag": "1340–1400", "tone": "teal", "text": "İngilis poeziyasının atası. The Canterbury Tales — London dialekti, realizm, yumor." },
-        { "title": "Xalq Balladaları", "tag": "XIV–XV əsr", "tone": "rose", "text": "Şifahi, anonim xalq şeirləri: Robin Hood — Norman zülmünə qarşı azadlıq rəmzi." }
+        { "title": "Anglo-Saxon", "tag": "V–XI əsr", "tone": "amber", "text": "Beowulf, Caedmon, Bede, Kral Alfred." },
+        { "title": "Norman Romances", "tag": "XII–XV əsr", "tone": "indigo", "text": "Kral Artur, Dəyirmi Masa, Thomas Malory." },
+        { "title": "Geoffrey Chaucer", "tag": "1340–1400", "tone": "teal", "text": "The Canterbury Tales — realizm və London dialekti." },
+        { "title": "Folk Ballads", "tag": "XIV–XV əsr", "tone": "rose", "text": "Robin Hood — azadlıq və ədalət rəmzi." }
       ]
     }
   ],
   "2": [
     {
-      "afterSection": 2,
+      "afterSection": 0,
       "type": "diagram",
       "kind": "split",
-      "kicker": "İKİ MƏRHƏLƏNİN FƏRQİ",
-      "title": "Bütpərəst Şifahi Poeziya vs. Xristian Yazılı Ədəbiyyat",
-      "subtitle": "Anglo-Saxon ədəbiyyatında Xristianlığın gəlişi ilə baş verən çevriliş",
+      "kicker": "TARİXİ ARDICILLIQ",
+      "title": "Britaniyanın 3 Erkən Dalğası",
+      "subtitle": "Keltlər → Romalılar → Anglo-Saksonlar",
       "parts": [
-        {
-          "badge": "I",
-          "title": "Erkən Şifahi (Pagan) Dövr",
-          "sub": "V–VI əsrlər · Scops (ozanlar)",
-          "tone": "amber",
-          "items": [
-            "Yazı yox idi — yalnız runik işarələr (runes)",
-            "Əzbər öyrənilir, nəsildən-nəslə şifahi ötürülürdü",
-            "Mövzular: döyüş, şərəf, taleyə (wyrd) dözümlülük",
-            "Əsas əsər: Beowulf (qəhrəmanlıq eposu)"
-          ]
-        },
-        {
-          "badge": "II",
-          "title": "Yazılı Xristian Dövrü",
-          "sub": "VII əsrdən sonra · Monastırlar",
-          "tone": "teal",
-          "items": [
-            "Latın əlifbası və rahib-katiblər (scribes)",
-            "Monastırlar təhsil və kitab mərkəzinə çevrildi",
-            "Mövzular: İncil hekayələri, müqəddəslər, tarix",
-            "Müəlliflər: Caedmon, Bede, Kral Alfred"
-          ]
-        }
+        { "badge": "1", "title": "Celts (Britons)", "sub": "E.ə. IV əsr", "tone": "amber", "items": ["İlk yerli sakinlər", "Kelt dili və bütpərəst inanclar"] },
+        { "badge": "2", "title": "Romans", "sub": "E. 43 – 407", "tone": "indigo", "items": ["İmperator Klavdius işğalı", "Yollar, şəhərlər, Latın dili"] },
+        { "badge": "3", "title": "Angles, Saxons, Jutes", "sub": "V əsr (449)", "tone": "teal", "items": ["German tayfaları gəldi", "«England» (Angle-land) adı yarandı"] }
       ]
     },
     {
-      "afterSection": 3,
+      "afterSection": 1,
+      "type": "image",
+      "src": "./img/q03_sutton_hoo.webp",
+      "title": "Erkən Şifahi Poeziya və Ozanlar (Scops)",
+      "caption": "Yazı yox idi — yalnız runik işarələr (runes). Şeirlər əzbər öyrənilir, qalalarda arfa səsi ilə oxunurdu (qafiyə yox, alliterasiya var idi).",
+      "credit": "Sutton Hoo Helmet · British Museum"
+    },
+    {
+      "afterSection": 2,
       "type": "diagram",
-      "kind": "mindmap",
-      "title": "Anglo-Saxon Dövrünün 3 Böyük Müəllifi",
-      "subtitle": "Hər müəllifin 1 əsas titulunu və əsərini yadda saxla",
-      "hub": "3 MAJOR AUTHORS",
-      "branches": [
-        { "title": "Caedmon", "tag": "VII əsr", "tone": "amber", "text": "İlk adı bilinən ingilis şairi (keçmiş çoban). «The Paraphrase» əsərini Anglo-Saxon dilində yazıb." },
-        { "title": "Venerable Bede", "tag": "673–735", "tone": "indigo", "text": "«İngilis tarixinin atası». Latınca «The History of the English Church» əsərini yazıb." },
-        { "title": "King Alfred the Great", "tag": "849–901", "tone": "teal", "text": "İngilis nəsrinin banisi. İlk məktəbi açdı, Bede-ni tərcümə etdi, «Anglo-Saxon Chronicle»-ı başlatdı." },
-        { "title": "Danimarka Təsiri", "tag": "IX–XI əsr", "tone": "rose", "text": "Danes şimal-şərqi tutdu; dilə law, ship, sky, husband, ill sözləri və şahmat (chess) gəldi." }
+      "kind": "split",
+      "kicker": "DÖNÜŞ NÖQTƏSİ",
+      "title": "Bütpərəst Şifahi vs. Xristian Yazılı Dövr",
+      "subtitle": "VII əsrdə Xristianlığın gəlişi hər şeyi dəyişdi",
+      "parts": [
+        { "badge": "I", "title": "Şifahi (Pagan) Dövr", "sub": "V–VI əsrlər", "tone": "amber", "items": ["Runes (runik yazı)", "Döyüş, şərəf, tale (wyrd)", "Şifahi ötürülən eposlar"] },
+        { "badge": "II", "title": "Yazılı (Christian) Dövr", "sub": "VII əsrdən sonra", "tone": "teal", "items": ["Latın əlifbası və rahib-katiblər", "Monastırlar — kitab mərkəzləri", "İncil hekayələri və tarix kitabları"] }
       ]
     },
     {
       "afterSection": 3,
       "type": "image",
       "src": "./img/q02_bede.webp",
-      "title": "Venerable Bede — İngilis Tarixinin Atası",
-      "caption": "Bede-nin «The History of the English Church» əsəri İngiltərənin ilk tarixi sayılır (Latın dilində yazılıb, sonra Alfred tərəfindən ingiliscəyə tərcümə edilib).",
-      "credit": "Medieval Manuscript · Public Domain"
+      "title": "3 Böyük Müəllif: Caedmon, Bede və Kral Alfred",
+      "caption": "Caedmon («The Paraphrase»), Venerable Bede («İngilis tarixinin atası») və Kral Böyük Alfred (ingilis nəsri və «Anglo-Saxon Chronicle»).",
+      "credit": "Venerable Bede · Medieval Manuscript"
     },
     {
       "afterSection": 4,
       "type": "image",
       "src": "./img/q02_alfred.webp",
-      "title": "Kral Böyük Alfred (849–901)",
-      "caption": "İngilis nəsrinin əsasını qoyan kral: ilk məktəbləri açdı, Bede-nin əsərini tərcümə etdi və «Anglo-Saxon Chronicle» salnaməsini başlatdı.",
+      "title": "Kral Böyük Alfred və Danimarka (Danes) Təsiri",
+      "caption": "Alfred-dən sonra Danimarkalılar şimal-şərqi tutdu; ingilis dilinə law, ship, sky, husband, ill sözləri və şahmat (chess) keçdi.",
       "credit": "Winchester Statue · Wikimedia Commons"
     }
   ],
@@ -107,73 +108,73 @@
       "afterSection": 0,
       "type": "image",
       "src": "./img/q03_beowulf_ms.webp",
-      "title": "«Beowulf»-un Yeganə Orijinal Əlyazması",
-      "caption": "X əsrin sonu – XI əsrin əvvəlinə aid yeganə əlyazma (Cotton Vitellius A.xv). 1731-ci il yanğınından sağ çıxıb, bu gün British Library-də saxlanılır.",
-      "credit": "British Library · Public Domain"
+      "title": "«Beowulf» — Yeganə Orijinal Əlyazma",
+      "caption": "Naməlum müəllif, X əsrin sonu – XI əsrin əvvəli. Beowulf Geat şahzadəsidir; əlyazma bu gün British Library-də saxlanılır.",
+      "credit": "Cotton Vitellius A.xv · British Library"
     },
     {
       "afterSection": 1,
       "type": "diagram",
       "kind": "split",
-      "kicker": "POEMANIN İKİ ƏSAS HİSSƏSİ",
-      "title": "Beowulf — Two Main Parts (Gənclik vs. Qocalıq)",
-      "subtitle": "Süjeti 2 hissədə 5 saniyəyə yadda saxla",
+      "kicker": "TWO MAIN PARTS",
+      "title": "«Beowulf» — Poemanın İki Əsas Hissəsi",
+      "subtitle": "Gənc Döyüşçü (Canavarlar) ↔ Qoca Kral (Əjdaha)",
       "parts": [
         {
           "badge": "PART 1",
-          "title": "Gənc Döyüşçü — Canavarlara Qarşı",
+          "title": "Gənc Beowulf vs. Grendel & Anası",
           "sub": "Danimarka · Heorot qalası · Kral Hrothgar",
           "tone": "teal",
           "items": [
-            "Grendel 12 il boyunca Heorot qalasına hücum edir",
-            "Beowulf 14 döyüşçü ilə köməyə gəlir, əliyalın Grendel-in qolunu qoparır",
-            "Grendel-in anası intiqam almağa gəlir — Beowulf sualtı mağarada nəhəng qılıncla onu öldürür",
-            "Nəticə: Şöhrət, hədiyyələr və qəhrəman kimi qayıdış"
+            "Grendel 12 il Heorot qalasına hücum edir",
+            "Beowulf 14 döyüşçü ilə gəlir, əliyalın Grendel-in qolunu qoparır",
+            "Grendel-in anasını sualtı mağarada nəhəng qılıncla öldürür",
+            "Nəticə: Şöhrət və qəhrəman kimi qayıdış"
           ]
         },
         {
           "badge": "PART 2",
-          "title": "Qoca Kral — Əjdahaya Qarşı",
+          "title": "Qoca Kral Beowulf vs. Əjdaha",
           "sub": "50 il sonra · Geatland · Son Döyüş",
           "tone": "rose",
           "items": [
-            "Beowulf 50 il müdrik kral kimi hökm sürür",
-            "Xəzinəsindən qızıl kasa oğurlanmış od püskürən əjdaha ölkəni yandırır",
-            "Qorxaq döyüşçülər qaçır — yalnız gənc sadiq Wiglaf yanında qalır",
-            "Beowulf əjdahanı öldürür, amma özü də ölümcül yaralanır və xəzinəni xalqına qoyur"
+            "50 il müdrik kral kimi hökm sürür",
+            "Od püskürən əjdaha ölkəni yandırır",
+            "Hamı qaçır — yalnız sadiq gənc Wiglaf yanında qalır",
+            "Əjdahanı öldürür, ölümcül yaralanır, xəzinəni xalqına qoyur"
           ]
         }
-      ]
-    },
-    {
-      "afterSection": 1,
-      "type": "image",
-      "src": "./img/q03_sutton_hoo.webp",
-      "title": "Sutton Hoo Döyüşçü Dəbilqəsi (VII əsr)",
-      "caption": "«Beowulf» poemasının yarandığı dövrün real Anglo-Saxon kral döyüşçü dəbilqəsi. Poemada təsvir olunan şərəf, qılınc və qala mədəniyyətinin canlı sübutudur.",
-      "credit": "British Museum · Wikimedia Commons"
-    },
-    {
-      "afterSection": 2,
-      "type": "diagram",
-      "kind": "mindmap",
-      "title": "«Beowulf» — İmtahan Açar Faktları",
-      "subtitle": "Səhv salınan faktlara diqqət: Geat + British Library",
-      "hub": "BEOWULF",
-      "branches": [
-        { "title": "Kimlik & Məkan", "tag": "Vacib Fakt", "tone": "amber", "text": "Beowulf Geat şahzadəsidir (Danimarkalı deyil!). Hadisələr Skandinaviyada baş verir, amma ruhu və dili İngilisdir." },
-        { "title": "Əsas Mövzular", "tag": "Themes", "tone": "indigo", "text": "Xeyir vs. Şər, cəsarət, kralın xalqına sədaqəti, şöhrət və ölümün qaçılmazlığı (wyrd)." },
-        { "title": "Bədii Üslub", "tag": "Kennings", "tone": "teal", "text": "Qafiyə yox, alliterasiya var. Metaforalar (kennings): dəniz = «swan's road», bədən = «bone-house»." },
-        { "title": "Əlyazma", "tag": "British Library", "tone": "rose", "text": "Naməlum müəllif, X əsrin sonu – XI əsrin əvvəli. Hal-hazırda British Library-də saxlanılır." }
       ]
     },
     {
       "afterSection": 2,
       "type": "image",
       "src": "./img/q03_beowulf_dragon.webp",
-      "title": "Beowulf-un Əjdaha ilə Son Döyüşü",
-      "caption": "Poemanın 2-ci hissəsi: 50 il kral olmuş qoca Beowulf xalqını qorumaq üçün od püskürən əjdaha ilə döyüşür; yanında yalnız sadiq döyüşçü Wiglaf qalır.",
+      "title": "Əsas Mövzular: Xeyir vs. Şər, Cəsarət və Sədaqət",
+      "caption": "Beowulf şəxsi şöhrət üçün yox, xalqını qorumaq üçün döyüşür. Poemada bütpərəst tale (wyrd) ilə xristian dəyərləri birləşir.",
       "credit": "J. R. Skelton (1908) · Public Domain"
+    },
+    {
+      "afterSection": 3,
+      "type": "image",
+      "src": "./img/q03_sutton_hoo.webp",
+      "title": "Anglo-Saxon Üslubu: Alliterasiya və Kennings",
+      "caption": "Qafiyə əvəzinə alliterasiya və bədii metaforalar (kennings): dəniz = «swan's road», bədən = «bone-house».",
+      "credit": "Sutton Hoo Helmet · British Museum"
+    },
+    {
+      "afterSection": 4,
+      "type": "diagram",
+      "kind": "mindmap",
+      "title": "«Beowulf» — Yekun Beyin Xəritəsi",
+      "subtitle": "İmtahanda 100% bal gətirən 4 əsas nöqtə",
+      "hub": "BEOWULF",
+      "branches": [
+        { "title": "Kimlik", "tag": "Geat", "tone": "amber", "text": "Beowulf Geat şahzadəsidir (Jute/Dane deyil!). Dili və ruhu İngilisdir." },
+        { "title": "2 Hissə", "tag": "Structure", "tone": "teal", "text": "Part 1: Grendel & Anası (Heorot). Part 2: Əjdaha & sadiq Wiglaf." },
+        { "title": "Üslub", "tag": "Kennings", "tone": "indigo", "text": "Alliterasiya + metaforalar («swan's road», «bone-house»)." },
+        { "title": "Əlyazma", "tag": "British Library", "tone": "rose", "text": "X əsrin sonu – XI əsrin əvvəli, naməlum müəllif." }
+      ]
     }
   ],
   "4": [
@@ -181,8 +182,8 @@
       "afterSection": 0,
       "type": "image",
       "src": "./img/q01_bayeux.webp",
-      "title": "1066 Norman Fəthi — Feodalizmin Başlanğıcı",
-      "caption": "Hastinqs döyüşündən sonra Norman baronları torpaqları ələ keçirdi və ingilis kəndlilərini təhkimli (serf) etdi.",
+      "title": "1066 Norman Fəthi və Feodal Sistem",
+      "caption": "Fateh Uilyam (William the Conqueror) İngiltərəni ələ keçirdi, torpaqları Norman baronlarına böldü, kəndliləri təhkimli (serf) etdi.",
       "credit": "Bayeux Tapestry · Public Domain"
     },
     {
@@ -190,37 +191,45 @@
       "type": "diagram",
       "kind": "comparison",
       "title": "İngiltərədə 3 Dil və «Heyvan vs. Ət» Qaydası",
-      "subtitle": "İmtahanda ən çox soruşulan Norman dövrü faktı",
+      "subtitle": "Middle English dilinin doğulması (XIV əsr)",
       "columns": [
-        {
-          "badge": "Anglo-Saxon (Xalq)",
-          "color": "warm",
-          "items": ["Sıravi kəndlilərin dili", "Canlı heyvan adları: ox, calf, sheep", "Dilin əsas qrammatik bazası qaldı"]
-        },
-        {
-          "badge": "Norman-French (Zadəgan)",
-          "color": "accent",
-          "items": ["Saray, məhkəmə və rəsmi dil", "Süfrədəki ət adları: beef, veal, mutton", "Hüquq, ordu, hökumət sözləri"]
-        },
-        {
-          "badge": "Latin (Kilsə & Elm)",
-          "color": "neutral",
-          "items": ["Rahiblər və monastırlar", "Universitetlər (Oxford 1168, Cambridge 1209)", "Dini və elmi yazılar"]
-        }
+        { "badge": "Anglo-Saxon (Xalq)", "color": "warm", "items": ["Sıravi kəndlilərin dili", "Canlı heyvan: ox, calf, sheep", "Dilin əsas qrammatik bazası"] },
+        { "badge": "Norman-French (Saray)", "color": "accent", "items": ["Kral, məhkəmə, zadəgan dili", "Süfrədəki ət: beef, veal, mutton", "Hüquq, ordu, dövlət sözləri"] },
+        { "badge": "Latin (Kilsə & Elm)", "color": "neutral", "items": ["Monastırlar və kilsə", "Oxford (1168), Cambridge (1209)", "Elmi və dini əsərlər"] }
       ]
+    },
+    {
+      "afterSection": 2,
+      "type": "image",
+      "src": "./img/q05_arthur_roundtable.webp",
+      "title": "Dini Ədəbiyyat və Cəngavər Romanları (Romances)",
+      "caption": "Normanlar İngiltərəyə sevgi, cəngavərlik və Kral Artur haqqında romans janrını gətirdilər (Layamon-un «The Brut», Malory).",
+      "credit": "14th c. Illumination · Public Domain"
     },
     {
       "afterSection": 3,
       "type": "diagram",
       "kind": "mindmap",
-      "title": "Anglo-Norman Dövrünün 4 Ədəbi Janrı",
-      "subtitle": "Hər sosial təbəqənin öz ədəbiyyatı var idi",
-      "hub": "ANGLO-NORMAN GENRES",
+      "title": "Şəhər və Xalq Ədəbiyyatı",
+      "subtitle": "Zadəganlardan fərqli olaraq sadə xalq nə oxuyurdu?",
+      "hub": "TOWN & FOLK",
       "branches": [
-        { "title": "Chivalric Romances", "tag": "Zadəganlar", "tone": "indigo", "text": "Cəsur cəngavərlər, sevgi və Kral Artur haqqında şeir/nəsr əsərləri (Layamon, Malory)." },
-        { "title": "Religious Works", "tag": "Kilsə", "tone": "amber", "text": "Latınca dini kitablar, müqəddəslərin həyatı, kilsə xronikaları." },
-        { "title": "Fabliaux & Fables", "tag": "Şəhərlilər", "tone": "teal", "text": "Fabliaux — gündəlik həyatdan gülməli hekayələr; Fables — heyvanlarla əxlaqi təmsillər." },
-        { "title": "Folk Songs & Ballads", "tag": "Kəndlilər", "tone": "rose", "text": "Əmək mahnıları (biçin, toxuma) və Robin Hood xalq balladaları — şifahi yaddaşla yaşadı." }
+        { "title": "Fabliaux", "tag": "Şəhər", "tone": "amber", "text": "Gündəlik şəhər həyatından qısa, gülməli və iti ağıllı hekayələr." },
+        { "title": "Fables (Təmsillər)", "tag": "Əxlaqi", "tone": "teal", "text": "Heyvan obrazları vasitəsilə əxlaq dərsi verən qısa hekayələr." },
+        { "title": "The Owl and the Nightingale", "tag": "Debat", "tone": "indigo", "text": "Ciddi müdrikliklə şən həyat arasında məşhur poetik mübahisə." },
+        { "title": "Folk Songs & Ballads", "tag": "Kəndlilər", "tone": "rose", "text": "Əmək mahnıları və Robin Hood balladaları — şifahi yaddaşda yaşadı." }
+      ]
+    },
+    {
+      "afterSection": 4,
+      "type": "diagram",
+      "kind": "takeaway",
+      "title": "Yadda Saxla — Sual 04 Xülasəsi",
+      "quote": "Three languages met in England — and gave birth to Middle English.",
+      "points": [
+        "1066 Hastinqs döyüşü → Feodalizm + 3 dil (Norman-French, Latin, Anglo-Saxon)",
+        "1349-da məktəblərdə, 1362-də (Statute of Pleading) məhkəmələrdə İngilis dili bərpa olundu",
+        "4 əsas janr: Romances, Religious works, Fabliaux/Fables, Folk Ballads"
       ]
     }
   ],
@@ -229,51 +238,55 @@
       "afterSection": 0,
       "type": "image",
       "src": "./img/q05_arthur_roundtable.webp",
-      "title": "Kral Artur və Dəyirmi Masa Cəngavərləri",
-      "caption": "Dəyirmi Masa (Round Table) bərabərlik rəmzidir — masada heç bir cəngavər digərindən yuxarı başda oturmurdu.",
+      "title": "Əfsanənin Kökləri və Avropaya Yayılması",
+      "caption": "Kelt xalq rəvayətləri → Geoffrey of Monmouth (Latın xronikası) → Fransız romansları (Chrétien de Troyes) → Sir Thomas Malory (1485).",
       "credit": "14th c. Illumination · Public Domain"
-    },
-    {
-      "afterSection": 1,
-      "type": "diagram",
-      "kind": "split",
-      "kicker": "KAMELOTUN YÜKSƏLİŞİ VƏ ÇÖKÜŞÜ",
-      "title": "Arthurian Legends — İdeal Qardaşlıq vs. Faciəvi Son",
-      "subtitle": "Bütün əsas obrazları və əfsanənin strukturunu bir baxışda yadda saxla",
-      "parts": [
-        {
-          "badge": "YÜKSƏLİŞ",
-          "title": "İdeal Krallıq və Şərəf",
-          "sub": "Camelot · Round Table",
-          "tone": "teal",
-          "items": [
-            "Uther Pendragon & Igraine-in oğlu, sehrbaz Merlin-in himayəsi",
-            "Daşdan qılıncı çıxarıb kral olur; Gölün Xanımından Excalibur-u alır",
-            "Dəyirmi Masa — cəngavərlər arasında bərabərlik rəmzi",
-            "Müqəddəs Qraal (Holy Grail) axtarışı — mənəvi kamillik"
-          ]
-        },
-        {
-          "badge": "ÇÖKÜŞ",
-          "title": "Xəyanət və Son Döyüş",
-          "sub": "Camlann · Avalon Adası",
-          "tone": "rose",
-          "items": [
-            "Kraliça Guinevere və ən yaxşı cəngavər Lancelot-un qadağan olunmuş sevgisi",
-            "Xain Mordred-in üsyanı qardaşlığı parçalayır",
-            "Son döyüşdə Mordred ölür, Artur ağır yaralanır",
-            "Avalon adasına aparılır — «Once and Future King» (bir gün qayıdacaq kral)"
-          ]
-        }
-      ]
     },
     {
       "afterSection": 1,
       "type": "image",
       "src": "./img/q05_excalibur.webp",
-      "title": "Excalibur — Sehrli Qılınc və Gölün Xanımı",
-      "caption": "Malory-nin versiyasında daşdan çıxarılan qılınc Arturun kral olduğunu sübut edir, əsl Excalibur isə Gölün Xanımı (Lady of the Lake) tərəfindən verilir.",
+      "title": "Excalibur, Merlin və Dəyirmi Masa",
+      "caption": "Daşdakı qılınc Arturun kral olduğunu sübut edir; sehrli Excalibur isə Gölün Xanımından alınır. Dəyirmi Masa bütün cəngavərlərin bərabərliyini göstərir.",
       "credit": "Classic Illustration · Public Domain"
+    },
+    {
+      "afterSection": 2,
+      "type": "diagram",
+      "kind": "split",
+      "kicker": "KAMELOTUN İKİ ÜZÜ",
+      "title": "İdeal Qardaşlıq vs. Faciəvi Xəyanət",
+      "subtitle": "Artur əfsanələrinin 3 əsas mövzusu bir baxışda",
+      "parts": [
+        { "badge": "İDEAL", "title": "Şərəf, Cəngavərlik & Qraal", "sub": "Chivalry & Moral Quest", "tone": "teal", "items": ["Kral Artur — ədalətli, müdrik rəhbər", "Dəyirmi Masa — bərabərlik", "Müqəddəs Qraal (Holy Grail) — mənəvi paklıq"] },
+        { "badge": "FACİƏ", "title": "Sevgi, Xəyanət & Avalon", "sub": "Loyalty vs. Betrayal", "tone": "rose", "items": ["Lancelot & Guinevere — qadağan olunmuş sevgi", "Mordred-in xəyanəti və son döyüş", "Avalon adası — «Once and Future King»"] }
+      ]
+    },
+    {
+      "afterSection": 3,
+      "type": "diagram",
+      "kind": "mindmap",
+      "title": "Orta Əsr Ədəbiyyatına Təsiri",
+      "subtitle": "Artur əfsanələri Avropa ədəbiyyatını necə formalaşdırdı?",
+      "hub": "ARTHURIAN IMPACT",
+      "branches": [
+        { "title": "Cəngavər Romanı", "tag": "Romance", "tone": "indigo", "text": "İngilis və Fransız ədəbiyyatında cəngavər romanlarının əsasını qoydu." },
+        { "title": "Sir Gawain", "tag": "XIV əsr", "tone": "amber", "text": "«Sir Gawain and the Green Knight» kimi şedevr şeirlərə ilham verdi." },
+        { "title": "Thomas Malory", "tag": "1485", "tone": "teal", "text": "«Le Morte d'Arthur» — bütün əfsanələri ilk dəfə vahid İngilis nəsrində topladı." },
+        { "title": "Müasir Miras", "tag": "Tennyson → Today", "tone": "rose", "text": "Tennyson, Mark Twain və müasir fentezi ədəbiyyatına qədər yaşayır." }
+      ]
+    },
+    {
+      "afterSection": 4,
+      "type": "diagram",
+      "kind": "takeaway",
+      "title": "Yadda Saxla — Sual 05 Xülasəsi",
+      "quote": "Arthur is remembered as “the once and future king” — a symbol of justice and hope.",
+      "points": [
+        "Əfsanənin 3 pilləsi: Kelt şifahi hekayələri → Geoffrey of Monmouth → Thomas Malory (1485)",
+        "Diqqət: Daşdakı qılınc ≠ Gölün Xanımından alınan Excalibur",
+        "Əsas mövzular: Cəngavərlik (chivalry), bərabərlik (Round Table), sədaqət vs. xəyanət"
+      ]
     }
   ],
   "6": [
@@ -281,63 +294,55 @@
       "afterSection": 0,
       "type": "image",
       "src": "./img/q06_chaucer_portrait.webp",
-      "title": "Geoffrey Chaucer (1340–1400) — Orijinal Portret",
-      "caption": "Ellesmere əlyazmasından (XV əsr) məşhur portret. «İngilis poeziyasının atası» London dialektini ədəbi dilə çevirdi.",
+      "title": "Geoffrey Chaucer (c. 1340–1400)",
+      "caption": "«İngilis poeziyasının atası» və «realizmin banisi» — Orta Əsrlərin son böyük şairi, İntibahın ilk müjdəçisi.",
       "credit": "Ellesmere Manuscript · Public Domain"
+    },
+    {
+      "afterSection": 1,
+      "type": "diagram",
+      "kind": "timeline",
+      "title": "Chaucer-in Həyatı və Dövlət Xidməti",
+      "subtitle": "Saray, səyahətlər və xalqı yaxından tanıma",
+      "items": [
+        { "era": "c. 1340", "label": "Londonda doğuldu", "note": "Şərab tacirinin oğlu — saray çevrəsinə yaxın ailə" },
+        { "era": "17–20 yaş", "label": "Kral III Edvardın sarayı & Fransa", "note": "Page və squire (cəngavər köməkçisi) kimi xidmət" },
+        { "era": "İtaliya səfərləri", "label": "İntibahla tanışlıq", "note": "Dante, Petrarch və Boccaccio-nun əsərlərini kəşf etdi" },
+        { "era": "London & Kent", "label": "Gömrük müfəttişi & Parlament", "note": "Kenterberiyə gedən zəvvarları canlı müşahidə etdi" }
+      ]
     },
     {
       "afterSection": 2,
       "type": "diagram",
       "kind": "split",
-      "kicker": "YARADICILIĞIN 3 DÖVRÜ",
-      "title": "Chaucer’s Three Literary Periods",
-      "subtitle": "İmtahanda ən vacib bölgü: Fransız → İtalyan → İngilis",
+      "kicker": "THREE LITERARY PERIODS",
+      "title": "Chaucer-in Yaradıcılığının 3 Dövrü",
+      "subtitle": "Fransız → İtalyan → İngilis (İmtahanda 100% soruşulur!)",
       "parts": [
-        {
-          "badge": "1",
-          "title": "French Period",
-          "sub": "Gənclik illəri",
-          "tone": "indigo",
-          "items": [
-            "Fransız saray poeziyasının təsiri",
-            "«The Romaunt of the Rose» (tərcümə)",
-            "«The Book of the Duchess»",
-            "Zərif, romantik və alleqorik üslub"
-          ]
-        },
-        {
-          "badge": "2",
-          "title": "Italian Period",
-          "sub": "İtaliya səfərlərindən sonra",
-          "tone": "amber",
-          "items": [
-            "Dante, Petrarch və Boccaccio təsiri",
-            "«The House of Fame», «Troilus and Criseyde»",
-            "«The Parliament of Fowls», «The Legend of Good Women»",
-            "Daha dərin psixologiya və İntibah nəfəsi"
-          ]
-        },
-        {
-          "badge": "3",
-          "title": "English Period",
-          "sub": "Zirvə dövrü (1387–1400)",
-          "tone": "teal",
-          "items": [
-            "Şah əsəri: «The Canterbury Tales»",
-            "Canlı London dialekti (Middle English)",
-            "Realizm, yumşaq ironiya və yumor",
-            "Bütün İngilis cəmiyyətinin canlı portreti"
-          ]
-        }
+        { "badge": "1", "title": "French Period", "sub": "İlk illər", "tone": "indigo", "items": ["Fransız saray romansları təsiri", "«The Romaunt of the Rose»", "«The Book of the Duchess»"] },
+        { "badge": "2", "title": "Italian Period", "sub": "İtaliya səfərləri", "tone": "amber", "items": ["Dante, Petrarch, Boccaccio təsiri", "«The House of Fame», «Troilus and Criseyde»", "«The Parliament of Fowls»"] },
+        { "badge": "3", "title": "English Period", "sub": "Zirvə (1387–1400)", "tone": "teal", "items": ["«The Canterbury Tales»", "Canlı London dialekti", "Realizm, yumor, sosial satira"] }
       ]
     },
     {
       "afterSection": 3,
       "type": "image",
       "src": "./img/q06_westminster.webp",
-      "title": "Poets' Corner — Westminster Abbey",
-      "caption": "1400-cü ildə Chaucer Westminster Abbey-də dəfn olunan ilk şair oldu və bu yer sonradan məşhur «Şairlər Guşəsi»nə (Poets' Corner) çevrildi.",
+      "title": "Poets' Corner — Westminster Abbey (1400)",
+      "caption": "Chaucer Latın və Fransız dilini yox, xalqın danışdığı London dialektini seçərək İngilis ədəbi dilini qurdu. Westminster Abbey-də dəfn edilən ilk şairdir.",
       "credit": "Westminster Abbey · Wikimedia Commons"
+    },
+    {
+      "afterSection": 4,
+      "type": "diagram",
+      "kind": "takeaway",
+      "title": "Yadda Saxla — Sual 06 Xülasəsi",
+      "quote": "Chaucer proved that everyday English could be a great language for literature.",
+      "points": [
+        "Titulları: Father of English Poetry & Founder of English Realism",
+        "3 dövr: French → Italian → English (The Canterbury Tales)",
+        "Ən böyük xidməti: London dialektini milli ədəbi dilə çevirdi"
+      ]
     }
   ],
   "7": [
@@ -346,45 +351,53 @@
       "type": "diagram",
       "kind": "mindmap",
       "title": "«The Canterbury Tales» — Çərçivə Quruluşu",
-      "subtitle": "Rəqəmləri və məkanı 1 baxışda yadda saxla",
+      "subtitle": "Səfər, rəqəmlər və hekayə yarışması",
       "hub": "CANTERBURY TALES",
       "branches": [
-        { "title": "Məkan & Səfər", "tag": "Frame Story", "tone": "amber", "text": "Tabard Inn (London) → Thomas Becket-in məzarı (Canterbury). Aprel ayında bahar səfəri." },
-        { "title": "Zəvvarlar & Hekayələr", "tag": "31 → 24/124", "tone": "indigo", "text": "31 zəvvar; plan üzrə hər biri 4 hekayə (124 hekayə) deməli idi, amma Chaucer yalnız 24-ünü bitirdi." },
-        { "title": "Mükafat & Aparıcı", "tag": "The Host", "tone": "teal", "text": "Mehmanxana sahibi (Host) hekayə yarışması təklif edir — qalibə qayıdanda pulsuz yemək." },
-        { "title": "Dil & Üslub", "tag": "London Dialect", "tone": "rose", "text": "Qafiyəli şeir (heroic couplets), canlı London dialekti, realizm, yumor və kilsə satirası." }
+        { "title": "Marşrut", "tag": "Frame Story", "tone": "amber", "text": "Tabard Inn (London) → Thomas Becket-in məzarı (Canterbury)." },
+        { "title": "Rəqəmlər", "tag": "31 → 24/124", "tone": "indigo", "text": "31 zəvvar; plan 124 hekayə idi, amma Chaucer 24-ünü yaza bildi." },
+        { "title": "Yarışma", "tag": "The Host", "tone": "teal", "text": "Mehmanxana sahibi yarışma elan edir — ən yaxşı hekayəyə pulsuz yemək." },
+        { "title": "Forması", "tag": "Verse", "tone": "rose", "text": "Qafiyəli şeir (heroic couplets), canlı dialoqlar və müxtəlif janrlar." }
       ]
     },
     {
       "afterSection": 1,
       "type": "image",
       "src": "./img/q07_canterbury_pilgrims.webp",
-      "title": "Kenterberi Zəvvarları (The Canterbury Pilgrims)",
-      "caption": "Tabard Inn-dən Thomas Becket-in məzarına gedən 31 zəvvar orta əsr İngiltərəsinin bütün təbəqələrini bir araya gətirir.",
+      "title": "The Prologue — Orta Əsr İngiltərəsinin Canlı Portreti",
+      "caption": "Cəngavərdən tutmuş rahibə, tələbədən Batlı Qadına (Wife of Bath) qədər bütün sosial təbəqələr bir yolçuluqda birləşir.",
       "credit": "Classic Illustration · Public Domain"
     },
     {
       "afterSection": 2,
       "type": "diagram",
       "kind": "comparison",
-      "title": "«The Prologue» — Zəvvarların Kəskin Təzadı",
-      "subtitle": "Chaucer-in realizmi və yumşaq satirası bir baxışda",
+      "title": "Zəvvarların Kəskin Təzadı (Əsas Mövzular)",
+      "subtitle": "Əsl əxlaq vs. Kilsə ikiüzlülüyü vs. Qadın azadlığı",
       "columns": [
-        {
-          "badge": "Əsl Əxlaqi İdeallar",
-          "color": "warm",
-          "items": ["Knight — cəsur, təvazökar, nəzakətli", "Poor Parson — kasıb, dürüst, xeyirxah keşiş", "Clerk — bütün pulunu kitablara xərcləyən tələbə"]
-        },
-        {
-          "badge": "Kilsə İkiüzlülüyü (Satira)",
-          "color": "accent",
-          "items": ["Monk — dua yox, ov və ziyafət sevir", "Pardoner — saxta müqəddəs əşyalar satır", "Nun — siçana ağlayır, ac dilənçiyə baxmır"]
-        },
-        {
-          "badge": "Yeni Dövrün Səsi",
-          "color": "neutral",
-          "items": ["Wife of Bath — cəsur, sərbəst, 5 dəfə evlənmiş", "Evlilikdə qadın azadlığını müdafiə edir", "Orta əsr qadın stereotipini qırır"]
-        }
+        { "badge": "Əsl Əxlaqi İdeallar", "color": "warm", "items": ["Knight — cəsur, təvazökar, nəzakətli", "Poor Parson — kasıb, dürüst keşiş", "Clerk — bütün pulunu kitaba verən tələbə"] },
+        { "badge": "Kilsə Korrupsiyası", "color": "accent", "items": ["Monk — dua yox, ov və ziyafət sevir", "Pardoner — saxta müqəddəs əşyalar satır", "Nun — siçana ağlayır, ac dilənçiyə baxmır"] },
+        { "badge": "Yeni Dövrün Səsi", "color": "neutral", "items": ["Wife of Bath — 5 dəfə evlənmiş, cəsur", "Evlilikdə qadın müstəqilliyini müdafiə edir", "Orta əsr stereotiplərini qırır"] }
+      ]
+    },
+    {
+      "afterSection": 3,
+      "type": "image",
+      "src": "./img/q06_chaucer_portrait.webp",
+      "title": "Realizm, İroniya və London Dialekti",
+      "caption": "Chaucer acı nəsihət vermir — insanları olduğu kimi, həm zəiflikləri, həm də isti yumorla göstərir.",
+      "credit": "Ellesmere Manuscript · Public Domain"
+    },
+    {
+      "afterSection": 4,
+      "type": "diagram",
+      "kind": "takeaway",
+      "title": "Yadda Saxla — Sual 07 Xülasəsi",
+      "quote": "Every pilgrim is both a social type and a real, living individual.",
+      "points": [
+        "31 zəvvar, 24 bitmiş hekayə (plan 124), Tabard Inn → Canterbury",
+        "Əsas mövzular: Sosial təbəqələr, kilsə riyakarlığı, qadın azadlığı, görünüş vs. gerçəklik",
+        "İngilis realizminin ilk böyük şah əsəri"
       ]
     }
   ],
@@ -397,61 +410,51 @@
       "subtitle": "Janrın 4 əsas xüsusiyyəti",
       "hub": "FOLK BALLAD",
       "branches": [
-        { "title": "Şifahi & Anonim", "tag": "Oral Tradition", "tone": "amber", "text": "Müəllifi bilinmir — xalq tərəfindən yaradılıb, əsrlərlə mahnı kimi oxunaraq yaşayıb." },
-        { "title": "Sadə & Musiqili", "tag": "Quatrains", "tone": "teal", "text": "4 misralıq qısa bəndlər, təkrarlar (refrain) və canlı dialoqlar — əzbərlənməsi çox rahat." },
-        { "title": "Dramatik Süjet", "tag": "Action", "tone": "indigo", "text": "Uzun giriş yoxdur — hekayə birbaşa gərgin hadisənin ortasından başlayır." },
-        { "title": "Zirvə Dövrü", "tag": "XIV–XV əsr", "tone": "rose", "text": "Kəndli üsyanları dövründə Robin Hood balladaları bütün İngiltərədə aşırı məşhurlaşdı." }
+        { "title": "Şifahi & Anonim", "tag": "Oral", "tone": "amber", "text": "Müəllifi bilinmir — sadə xalq yaradıb, mahnı kimi oxunaraq yaşayıb." },
+        { "title": "Sadə & Musiqili", "tag": "Quatrains", "tone": "teal", "text": "4 misralıq qısa bəndlər, təkrarlar (refrain) və canlı dialoqlar." },
+        { "title": "Dramatik Başlanğıc", "tag": "Action", "tone": "indigo", "text": "Uzun giriş yoxdur — hekayə birbaşa gərgin hadisədən başlayır." },
+        { "title": "Zirvə Dövrü", "tag": "XIV–XV əsr", "tone": "rose", "text": "Kəndli üsyanları dövründə Robin Hood balladaları zirvəyə çatdı." }
       ]
     },
     {
       "afterSection": 1,
       "type": "image",
       "src": "./img/q08_sherwood.webp",
-      "title": "Şervud Meşəsi — Əfsanəvi «Major Oak»",
-      "caption": "Nottinqem yaxınlığındakı Şervud meşəsi: Norman zülmündən qaçan Robin Hood və onun «Merry Men» dəstəsinin sığınacağı.",
-      "credit": "Sherwood Forest · Wikimedia Commons"
+      "title": "Tarixi Fon: Şervud Meşəsi və Norman Zülmü",
+      "caption": "XII əsr (II Henri və Şirürəkli Riçard dövrü): Norman baronları saksonları əzir, kral meşələrində ov qadağan olunur — kəndlilər meşəyə çəkilib «outlaw» olurlar.",
+      "credit": "Major Oak, Sherwood Forest · Wikimedia Commons"
     },
     {
       "afterSection": 2,
       "type": "diagram",
       "kind": "split",
-      "kicker": "QƏHRƏMANLAR VS. ZALIMLAR",
-      "title": "Robin Hood Dünyasının İki Qütbü",
+      "kicker": "İKİ QÜTB",
+      "title": "Robin Hood & Merry Men vs. Norman Zülmkarları",
       "subtitle": "Şervud meşəsindəki sosial ədalət mübarizəsi",
       "parts": [
-        {
-          "badge": "DOSTLAR",
-          "title": "Robin Hood & Merry Men",
-          "sub": "Sherwood Forest · Azadlıq & Ədalət",
-          "tone": "teal",
-          "items": [
-            "Robin Hood — mahir oxatan, cəsur, kasıbların dostu",
-            "Little John — nəhəng boylu sadiq silahdaş (zarafatla «Kiçik» deyilir)",
-            "Friar Tuck — şən, dəyənəklə döyüşən kök rahib",
-            "Maid Marian — Robin-in cəsur və sadiq sevgilisi"
-          ]
-        },
-        {
-          "badge": "DÜŞMƏNLƏR",
-          "title": "Norman Zülmkarları",
-          "sub": "Nottingham · Acgözlük & Haqsızlıq",
-          "tone": "rose",
-          "items": [
-            "Sheriff of Nottingham — əsas düşmən, qəddar qanun keşikçisi",
-            "Acgöz Norman baronları — saksonların torpaqlarını əlindən alanlar",
-            "Tamahkar yepiskop və varlı rahiblər — kilsə riyakarlığı",
-            "Ədalətsiz meşə qanunları — kasıblara ov qadağası"
-          ]
-        }
+        { "badge": "DOSTLAR", "title": "Merry Men (Şən Dəstə)", "sub": "Sherwood Forest", "tone": "teal", "items": ["Robin Hood — mahir oxatan, kasıbların dostu", "Little John — nəhəng boylu sadiq döyüşçü", "Friar Tuck — şən, dəyənəklə döyüşən rahib", "Maid Marian — cəsur və sadiq sevgilisi"] },
+        { "badge": "DÜŞMƏNLƏR", "title": "Zülmkarlar", "sub": "Nottingham", "tone": "rose", "items": ["Sheriff of Nottingham — əsas düşmən", "Acgöz Norman baronları", "Tamahkar yepiskop və varlı rahiblər", "Ədalətsiz meşə qanunları"] }
       ]
     },
     {
-      "afterSection": 2,
+      "afterSection": 3,
       "type": "image",
       "src": "./img/q08_robin_hood.webp",
-      "title": "Robin Hood və Şən Dəstəsi (Merry Men)",
-      "caption": "«Varlılardan alıb kasıblara verən» xalq qəhrəmanı — Little John, Friar Tuck və Maid Marian ilə birlikdə Nottinqem şerifinə qarşı.",
+      "title": "«Varlılardan Alıb Kasıblara Verən» Xalq Qəhrəmanı",
+      "caption": "Robin Hood ədalətsiz hakimiyyətə qarşı çıxır, amma sadə insanlara, qadınlara və kasıblara heç vaxt toxunmur — xalqın azadlıq arzusunu təcəssüm etdirir.",
       "credit": "Classic Illustration · Public Domain"
+    },
+    {
+      "afterSection": 4,
+      "type": "diagram",
+      "kind": "takeaway",
+      "title": "Yadda Saxla — Sual 08 Xülasəsi",
+      "quote": "Robin Hood is half history, half legend — England’s timeless voice of folk justice.",
+      "points": [
+        "XII əsr fonu (II Henri / Riçard), XIV–XV əsrlərdə balladaların zirvə dövrü",
+        "Məkan: Sherwood Forest (Nottingham) · Dəstə: Little John, Friar Tuck, Maid Marian",
+        "Mövzular: Sosial ədalət, azadlıq, dostluq, acgözlüyə qarşı xalq müqaviməti"
+      ]
     }
   ]
 }

@@ -572,6 +572,17 @@
             </div>
           </div>`;
       }
+      if (v.type === "diagram" && v.kind === "takeaway") {
+        return `
+          <div class="vis-card vis-diagram vis-takeaway" data-vis>
+            <div class="vis-diag-head">
+              <div class="vis-diag-kicker">İMTAHAN XÜLASƏSİ</div>
+              <div class="vis-diag-title">${esc(v.title)}</div>
+            </div>
+            ${v.quote ? `<blockquote class="vis-tk-quote">“${esc(v.quote)}”</blockquote>` : ""}
+            <ul class="vis-tk-list">${v.points.map((pt) => `<li>${esc(pt)}</li>`).join("")}</ul>
+          </div>`;
+      }
       return "";
     }).join("");
   }
@@ -591,6 +602,56 @@
       cards.forEach((c) => io.observe(c));
     } else {
       cards.forEach((c) => c.classList.add("is-visible"));
+    }
+
+    // Wire Prezi Sticky Stage (sync active paragraph <-> right stage zoom)
+    const $steps = [...$app.querySelectorAll(".prezi-step[data-step]")];
+    const $slides = [...$app.querySelectorAll(".prezi-slide[data-slide]")];
+    const $dots = [...$app.querySelectorAll(".prezi-dot[data-dot]")];
+    const $lbl = document.getElementById("prezi-stage-label");
+    if ($steps.length && $slides.length) {
+      let activeIdx = 0;
+      let manualLockUntil = 0;
+      const setStep = (idx) => {
+        if (idx < 0 || idx >= $steps.length) return;
+        activeIdx = idx;
+        $steps.forEach((el, i) => el.classList.toggle("is-active", i === idx));
+        $slides.forEach((el, i) => el.classList.toggle("is-active", i === idx));
+        $dots.forEach((el, i) => el.classList.toggle("is-active", i === idx));
+        if ($lbl) $lbl.textContent = `Səhnə ${idx + 1} / ${$steps.length}`;
+      };
+      setStep(0);
+
+      $steps.forEach((el, i) => {
+        el.addEventListener("click", () => {
+          manualLockUntil = Date.now() + 700;
+          setStep(i);
+        });
+      });
+      $dots.forEach((el, i) => {
+        el.addEventListener("click", () => {
+          manualLockUntil = Date.now() + 800;
+          setStep(i);
+          $steps[i].scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+      });
+
+      if ("IntersectionObserver" in window) {
+        const stepIO = new IntersectionObserver((entries) => {
+          if (Date.now() < manualLockUntil) return;
+          let best = null;
+          entries.forEach((en) => {
+            if (en.isIntersecting && (!best || en.intersectionRatio > best.intersectionRatio)) {
+              best = en;
+            }
+          });
+          if (best) {
+            const idx = Number(best.target.dataset.step);
+            if (!Number.isNaN(idx) && idx !== activeIdx) setStep(idx);
+          }
+        }, { threshold: [0.3, 0.6], rootMargin: "-22% 0px -38% 0px" });
+        $steps.forEach((el) => stepIO.observe(el));
+      }
     }
 
     const $lb = document.getElementById("img-lightbox");
@@ -629,6 +690,8 @@
     const isDone = state.read.has(id);
 
     // Build body based on styleMode (ac | ez | facts) & sizeMode (norm | ext)
+    const qVisuals = state.visuals[String(id)] || [];
+    const usePrezi = qVisuals.length > 0 && state.styleMode !== "facts";
     let bodyHtml = "";
     if (state.styleMode === "facts") {
       bodyHtml = q.facts.map((f) => `
@@ -636,21 +699,43 @@
           <h2 class="sec-heading">${esc(f.h)}</h2>
           <div class="facts-grid">${f.items.map((it) => `<span class="fact-pill">${it}</span>`).join("")}</div>
         </section>`).join("");
-    } else if (state.styleMode === "ez") {
-      const list = state.sizeMode === "norm" ? q.views.ez_norm : q.views.ez_ext;
-      bodyHtml = list.map((sec, idx) => `
-        <section class="sec-block">
-          <h2 class="sec-heading">${esc(sec.h)}</h2>
-          <ul class="sec-bullets">${sec.b.map((li) => `<li>${li}</li>`).join("")}</ul>
-        </section>${renderVisualsAfter(id, idx)}`).join("");
     } else {
-      const list = state.sizeMode === "norm" ? q.views.ac_norm : q.views.ac_ext;
-      bodyHtml = list.map((sec, idx) => `
-        <section class="sec-block">
-          <h2 class="sec-heading">${esc(sec.h)}</h2>
-          <p class="sec-para">${sec.p}</p>
-          ${sec.ul && sec.ul.length ? `<ul class="sec-bullets">${sec.ul.map((li) => `<li>${li}</li>`).join("")}</ul>` : ""}
-        </section>${renderVisualsAfter(id, idx)}`).join("");
+      const list = state.styleMode === "ez"
+        ? (state.sizeMode === "norm" ? q.views.ez_norm : q.views.ez_ext)
+        : (state.sizeMode === "norm" ? q.views.ac_norm : q.views.ac_ext);
+
+      const renderSecInner = (sec) => state.styleMode === "ez"
+        ? `<h2 class="sec-heading">${esc(sec.h)}</h2><ul class="sec-bullets">${sec.b.map((li) => `<li>${li}</li>`).join("")}</ul>`
+        : `<h2 class="sec-heading">${esc(sec.h)}</h2><p class="sec-para">${sec.p}</p>${sec.ul && sec.ul.length ? `<ul class="sec-bullets">${sec.ul.map((li) => `<li>${li}</li>`).join("")}</ul>` : ""}`;
+
+      if (usePrezi) {
+        const stepsHtml = list.map((sec, idx) => `
+          <section class="sec-block prezi-step" data-step="${idx}">
+            ${renderSecInner(sec)}
+            <div class="prezi-inline-vis">${renderVisualsAfter(id, idx)}</div>
+          </section>`).join("");
+
+        const slidesHtml = list.map((sec, idx) => {
+          const visHtml = renderVisualsAfter(id, idx) || renderVisualsAfter(id, 0);
+          return `<div class="prezi-slide" data-slide="${idx}">${visHtml}</div>`;
+        }).join("");
+
+        const dotsHtml = list.map((_, idx) =>
+          `<button class="prezi-dot" type="button" data-dot="${idx}" aria-label="Səhnə ${idx + 1}">${idx + 1}</button>`
+        ).join("");
+
+        bodyHtml = `
+          <div class="prezi-steps">${stepsHtml}</div>
+          <aside class="prezi-stage-col" aria-label="Vizual Səhnə">
+            <div class="prezi-stage-bar">
+              <span class="prezi-stage-label" id="prezi-stage-label">Səhnə 1 / ${list.length}</span>
+              <div class="prezi-dots">${dotsHtml}</div>
+            </div>
+            <div class="prezi-viewport">${slidesHtml}</div>
+          </aside>`;
+      } else {
+        bodyHtml = list.map((sec) => `<section class="sec-block">${renderSecInner(sec)}</section>`).join("");
+      }
     }
 
     const vocabHtml = q.vocab.map(([enW, azW]) =>
@@ -700,7 +785,7 @@
         </div>
       </nav>
 
-      <article class="read-wrap" id="swipe-area">
+      <article class="read-wrap ${usePrezi && state.visualsOn && !state.examNight ? "has-prezi" : ""}" id="swipe-area">
         <header class="q-header">
           <div class="q-kicker">
             <span class="rule-tag">${RULE_AZ[q.rule]}</span>
@@ -737,7 +822,7 @@
 
         ${q.intro_ref ? `<div class="q-intro-tip">Giriş üçün əvvəlki sualdan (<a href="${goHref(q.intro_ref)}">#${String(q.intro_ref).padStart(2, "0")}</a>) müəllif haqqında 1–2 cümlə götürə bilərsən.</div>` : ""}
 
-        <div class="article-body ${state.examNight ? "exam-night" : ""} ${state.visualsOn ? "" : "visuals-off"}" id="article-body">
+        <div class="article-body ${usePrezi ? "is-prezi" : ""} ${state.examNight ? "exam-night" : ""} ${state.visualsOn ? "" : "visuals-off"}" id="article-body">
           ${bodyHtml}
         </div>
 
@@ -771,6 +856,7 @@
       localStorage.setItem(PREFIX + "visuals", state.visualsOn ? "1" : "0");
       $bv.classList.toggle("active", state.visualsOn);
       document.getElementById("article-body").classList.toggle("visuals-off", !state.visualsOn);
+      document.getElementById("swipe-area").classList.toggle("has-prezi", usePrezi && state.visualsOn && !state.examNight);
       if (state.visualsOn) wireVisuals();
     };
     const $bs = document.getElementById("btn-side");
@@ -787,6 +873,7 @@
       localStorage.setItem(PREFIX + "examNight", state.examNight ? "1" : "0");
       document.getElementById("btn-night").classList.toggle("active", state.examNight);
       document.getElementById("article-body").classList.toggle("exam-night", state.examNight);
+      document.getElementById("swipe-area").classList.toggle("has-prezi", usePrezi && state.visualsOn && !state.examNight);
     };
     const $ch = document.getElementById("close-hint");
     if ($ch) $ch.onclick = () => { state.hintClosed = true; localStorage.setItem(PREFIX + "hintClosed", "1"); document.getElementById("tap-hint").remove(); };

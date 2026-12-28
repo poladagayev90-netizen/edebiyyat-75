@@ -1511,3 +1511,242 @@ body.is-reading .snow-layer {
   color: var(--accent);
   font-weight: 800;
 }
+
+
+/* ==========================================================================
+   Prezi-Style Sticky Scrollytelling Stage (Desktop Split + Mobile Zoom Flow)
+   ========================================================================== */
+.vis-takeaway {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.vis-tk-quote {
+  font-family: var(--serif);
+  font-size: 16.5px;
+  font-style: italic;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.45;
+  padding: 12px 15px;
+  border-left: 4px solid var(--accent);
+  background: var(--surface-soft);
+  border-radius: 0 9px 9px 0;
+}
+.vis-tk-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.vis-tk-list li {
+  font-size: 13px;
+  color: var(--soft);
+  line-height: 1.45;
+  padding: 7px 11px 7px 26px;
+  background: var(--surface-soft);
+  border-radius: 8px;
+  position: relative;
+}
+.vis-tk-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 10px;
+  color: var(--accent);
+  font-weight: 800;
+}
+
+/* Mobile Focus-Zoom Flow (< 960px) */
+.prezi-stage-col { display: none; }
+.prezi-step {
+  transition: opacity 320ms ease, transform 360ms ease, border-color 280ms ease;
+}
+
+@media (max-width: 959px) {
+  .prezi-inline-vis .vis-card {
+    transform: scale(0.95) translateY(14px);
+    opacity: 0.25;
+    transition: transform 460ms cubic-bezier(0.22, 1, 0.36, 1), opacity 420ms ease;
+  }
+  .prezi-inline-vis .vis-card.is-visible {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Desktop Prezi Sticky Split Stage (>= 960px) */
+@media (min-width: 960px) {
+  .read-wrap.has-prezi {
+    max-width: 1180px !important;
+  }
+  .article-body.is-prezi {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 32px;
+    align-items: start;
+  }
+  .article-body.is-prezi.exam-night,
+  .article-body.is-prezi.visuals-off {
+    display: block;
+  }
+  .article-body.is-prezi.exam-night .prezi-stage-col,
+  .article-body.is-prezi.visuals-off .prezi-stage-col {
+    display: none;
+  }
+  .article-body.is-prezi .prezi-inline-vis {
+    display: none;
+  }
+  .article-body.is-prezi .prezi-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding-bottom: 18vh;
+  }
+  .article-body.is-prezi .prezi-step {
+    padding: 16px 18px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    border-left: 3.5px solid var(--rule);
+    opacity: 0.46;
+    cursor: pointer;
+    margin-bottom: 0;
+  }
+  .article-body.is-prezi .prezi-step:hover {
+    opacity: 0.78;
+  }
+  .article-body.is-prezi .prezi-step.is-active {
+    opacity: 1;
+    background: var(--surface);
+    border-color: var(--rule);
+    border-left-color: var(--accent);
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.055);
+  }
+  .article-body.is-prezi.exam-night .prezi-step,
+  .article-body.is-prezi.visuals-off .prezi-step {
+    opacity: 1;
+    padding: 0;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+    margin-bottom: 20px;
+  }
+
+  /* Sticky Right Stage */
+  .article-body.is-prezi .prezi-stage-col {
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 72px;
+    height: calc(100vh - 104px);
+    min-height: 480px;
+    max-height: 760px;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 16px;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.07);
+    overflow: hidden;
+  }
+  .prezi-stage-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--rule);
+    background: var(--surface-soft);
+    font-family: var(--sans);
+  }
+  .prezi-stage-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+  }
+  .prezi-dots {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .prezi-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 180ms ease;
+  }
+  .prezi-dot:hover { color: var(--ink); border-color: var(--accent); }
+  .prezi-dot.is-active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+    transform: scale(1.08);
+  }
+  .prezi-viewport {
+    position: relative;
+    flex: 1;
+    overflow: hidden;
+    padding: 18px;
+  }
+  .prezi-slide {
+    position: absolute;
+    inset: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow-y: auto;
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.91) translateY(14px);
+    transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1), transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .prezi-slide.is-active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: scale(1) translateY(0);
+  }
+  .prezi-slide .vis-card {
+    margin: 0;
+    opacity: 1;
+    transform: none;
+    border: none;
+    box-shadow: none;
+    background: transparent;
+  }
+  .prezi-slide .vis-img-wrap {
+    border-radius: 11px;
+    max-height: 440px;
+  }
+  .prezi-slide .vis-img-wrap img {
+    max-height: 410px;
+  }
+  .prezi-slide .vis-diagram {
+    padding: 6px 4px;
+  }
+  .prezi-slide .vis-diag-title {
+    font-size: 17px;
+  }
+  .prezi-slide .vis-mm-hub {
+    font-size: 15px;
+    padding: 10px 22px;
+  }
+  .prezi-slide .vis-mm-node-h,
+  .prezi-slide .vis-split-title {
+    font-size: 14px;
+  }
+  .prezi-slide .vis-mm-node-p,
+  .prezi-slide .vis-split-list li,
+  .prezi-slide .vis-comp-list li,
+  .prezi-slide .vis-tl-note {
+    font-size: 13px;
+  }
+}
