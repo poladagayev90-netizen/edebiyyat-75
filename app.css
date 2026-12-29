@@ -1750,3 +1750,43 @@ body.is-reading .snow-layer {
     font-size: 13px;
   }
 }
+
+
+/* Special 7 Colored Rooms Diagram (#59 Masque of the Red Death) */
+.vis-rooms-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+@media (min-width: 540px) {
+  .vis-rooms-grid { grid-template-columns: repeat(4, 1fr); }
+}
+.vis-room-tile {
+  border-radius: 10px;
+  padding: 10px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+.vis-room-tile:last-child {
+  grid-column: span 2;
+  border: 1.5px solid #EF4444;
+}
+.vis-room-num {
+  font-size: 10.5px;
+  font-weight: 800;
+  opacity: 0.78;
+  letter-spacing: 0.06em;
+}
+.vis-room-name {
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.vis-room-az {
+  font-size: 11.5px;
+  opacity: 0.9;
+  line-height: 1.3;
+}

@@ -572,6 +572,24 @@
             </div>
           </div>`;
       }
+      if (v.type === "diagram" && v.kind === "rooms") {
+        return `
+          <div class="vis-card vis-diagram" data-vis>
+            <div class="vis-diag-head">
+              <div class="vis-diag-kicker">RƏNGLİ SİMVOL XƏRİTƏSİ</div>
+              <div class="vis-diag-title">${esc(v.title)}</div>
+              ${v.subtitle ? `<div class="vis-diag-sub">${esc(v.subtitle)}</div>` : ""}
+            </div>
+            <div class="vis-rooms-grid">
+              ${v.rooms.map((rm) => `
+                <div class="vis-room-tile" style="background:${esc(rm.bg)};color:${esc(rm.fg)};">
+                  <span class="vis-room-num">OTAQ ${esc(rm.num)}</span>
+                  <span class="vis-room-name">${esc(rm.name)}</span>
+                  <span class="vis-room-az">${esc(rm.az)}</span>
+                </div>`).join("")}
+            </div>
+          </div>`;
+      }
       if (v.type === "diagram" && v.kind === "takeaway") {
         return `
           <div class="vis-card vis-diagram vis-takeaway" data-vis>
@@ -635,6 +653,17 @@
           $steps[i].scrollIntoView({ behavior: "smooth", block: "center" });
         });
       });
+
+      const $pPrev = document.getElementById("prezi-prev");
+      const $pNext = document.getElementById("prezi-next");
+      const jumpStep = (nextIdx) => {
+        if (nextIdx < 0 || nextIdx >= $steps.length) return;
+        manualLockUntil = Date.now() + 800;
+        setStep(nextIdx);
+        $steps[nextIdx].scrollIntoView({ behavior: "smooth", block: "center" });
+      };
+      if ($pPrev) $pPrev.onclick = () => jumpStep(activeIdx - 1);
+      if ($pNext) $pNext.onclick = () => jumpStep(activeIdx + 1);
 
       if ("IntersectionObserver" in window) {
         const stepIO = new IntersectionObserver((entries) => {
@@ -729,7 +758,11 @@
           <aside class="prezi-stage-col" aria-label="Vizual Səhnə">
             <div class="prezi-stage-bar">
               <span class="prezi-stage-label" id="prezi-stage-label">Səhnə 1 / ${list.length}</span>
-              <div class="prezi-dots">${dotsHtml}</div>
+              <div class="prezi-dots">
+                <button class="prezi-dot" id="prezi-prev" type="button" aria-label="Əvvəlki səhnə">‹</button>
+                ${dotsHtml}
+                <button class="prezi-dot" id="prezi-next" type="button" aria-label="Sonrakı səhnə">›</button>
+              </div>
             </div>
             <div class="prezi-viewport">${slidesHtml}</div>
           </aside>`;
