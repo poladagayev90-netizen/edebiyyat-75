@@ -428,6 +428,17 @@
           <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
         </div>
       </header>
+      <div class="a2-pdf-banner">
+        <div class="a2-pdf-info">
+          <div class="a2-pdf-badge">YENİ · PURE-A2 NƏŞRİ</div>
+          <div class="a2-pdf-title">Super-Asan A2 PDF Versiyası Hazırdır</div>
+          <div class="a2-pdf-sub">Gündəlik ən sadə ingilis sözləri (~11 söz/cümlə) · Bütün 75 sual &amp; faktlar tam qorunub</div>
+        </div>
+        <div class="a2-pdf-actions">
+          <a class="a2-pdf-btn primary" href="./pdf/Edebiyyat75_A2_SuperAsan_A4.pdf" download>A4 Çap PDF (90 səh.) ↓</a>
+          <a class="a2-pdf-btn" href="./pdf/Edebiyyat75_A2_SuperAsan_Telefon.pdf" download>Telefon PDF ↓</a>
+        </div>
+      </div>
       ${resumeHtml}
       <div class="search-bar-wrap">
         <div class="search-box">
@@ -1045,8 +1056,13 @@
           ${state.deferredPrompt ? '<button id="btn-install" class="primary-btn" style="margin-bottom:12px;">Ana ekrana əlavə et</button>' : ""}
           <div class="step-box"><b>Android (Chrome):</b> Sağ üst menyu (⋮) → <b>"Ana ekrana əlavə et"</b> / <b>"Tətbiqi quraşdır"</b>.</div>
           <div class="step-box"><b>iPhone (Safari):</b> Aşağıdakı <b>Paylaş (↑)</b> düyməsi → <b>"Ana Ekrana Əlavə Et"</b> → <b>"Əlavə et"</b>.</div>
-          <div class="step-box"><b>Çap &amp; Mobil PDF-lər:</b> Bu elektron versiyanın eyni məzmunlu 92 səhifəlik A4 Çap və 218 səhifəlik Mobil PDF versiyaları da mövcuddur.</div>
-          <p style="font-size:12.5px;color:var(--muted);margin-top:10px;">Versiya ${APP_VERSION} · ${state.lic ? "Aktiv lisenziya: " + esc(state.lic) : "Nümunə rejim (5/75 sual açıq)"}</p>
+          <div class="step-box"><b>Yeni Super-Asan A2 PDF Nəşri:</b> Bütün 75 sual tam sadə A2 gündəlik ingilis dili ilə yenidən yazılıb (orijinal versiyadan əlavə):
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+              <a class="a2-pdf-btn primary" href="./pdf/Edebiyyat75_A2_SuperAsan_A4.pdf" download>A4 Çap PDF (90 səh.) ↓</a>
+              <a class="a2-pdf-btn" href="./pdf/Edebiyyat75_A2_SuperAsan_Telefon.pdf" download>Telefon PDF (207 səh.) ↓</a>
+            </div>
+          </div>
+          <p style="font-size:12.5px;color:var(--muted);margin-top:10px;">Versiya ${APP_VERSION} · Bütün 75/75 sual açıqdır</p>
           <button id="btn-reset" class="secondary-btn" type="button">Oxunma irəliləyişini sıfırla</button>
         </div>
       </main>
