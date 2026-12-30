@@ -3,7 +3,7 @@
 
   // Konfiqurasiya: WhatsApp nömrəsini (məs. "994501234567") əlavə etsəniz birbaşa sizə açılar
   const WA_NUMBER = "";
-  const APP_VERSION = "1.0.0";
+  const APP_VERSION = "2.0.0";
   const PREFIX = "adu75:";
 
   const ICONS = {
@@ -26,10 +26,12 @@
   const state = {
     index: null,
     free: {},
+    classic: null,
     unlocked: {},
     related: {},
     glossary: {},
     visuals: {},
+    edition: localStorage.getItem(PREFIX + "edition") || "new",     // new | classic
     read: new Set(loadJSON("read", [])),
     last: Number(localStorage.getItem(PREFIX + "last") || 0),
     fontIdx: Number(localStorage.getItem(PREFIX + "font") || 1),
@@ -165,7 +167,22 @@
 
   function getQuestion(id) {
     const k = String(id);
+    if (state.edition === "classic" && state.classic && state.classic[k]) {
+      return state.classic[k];
+    }
     return state.free[k] || state.unlocked[k] || null;
+  }
+
+  async function switchEdition(target) {
+    if (target === "classic" && !state.classic) {
+      try {
+        const res = await fetch("./data/classic.json");
+        if (res.ok) state.classic = await res.json();
+      } catch {}
+    }
+    state.edition = (target === "classic" && state.classic) ? "classic" : "new";
+    localStorage.setItem(PREFIX + "edition", state.edition);
+    route();
   }
 
   /* ---------- Double-Tap / Double-Click Word Glossary ---------- */
@@ -466,15 +483,21 @@
           <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
         </div>
       </header>
+      ${state.edition === "classic" ? `
+      <div class="ed-old-banner">
+        <span>Hazırda <b>əvvəlki versiyanı</b> oxuyursunuz</span>
+        <button class="ed-link-btn" id="btn-ed-top" type="button">Yeni Tam Kitab nəşrinə qayıt</button>
+      </div>` : ""}
       <div class="a2-pdf-banner">
         <div class="a2-pdf-info">
-          <div class="a2-pdf-badge">YENİ · PURE-A2 NƏŞRİ</div>
-          <div class="a2-pdf-title">Super-Asan A2 PDF Versiyası Hazırdır</div>
-          <div class="a2-pdf-sub">Gündəlik ən sadə ingilis sözləri (~11 söz/cümlə) · Bütün 75 sual &amp; faktlar tam qorunub</div>
+          <div class="a2-pdf-badge">YENİ · TAM KİTAB NƏŞRİ</div>
+          <div class="a2-pdf-title">75 Sual — PDF &amp; Word Versiyaları Hazırdır</div>
+          <div class="a2-pdf-sub">Aydın, axıcı izah · Bütün faktlar tam qorunub · 75/75 keçidli</div>
         </div>
         <div class="a2-pdf-actions">
-          <a class="a2-pdf-btn primary" href="./pdf/Edebiyyat75_A2_SuperAsan_A4.pdf" download>A4 Çap PDF (90 səh.) ↓</a>
-          <a class="a2-pdf-btn" href="./pdf/Edebiyyat75_A2_SuperAsan_Telefon.pdf" download>Telefon PDF ↓</a>
+          <a class="a2-pdf-btn primary" href="./pdf/Edebiyyat75_2026_2027_Tam_Kitab_A4.pdf" download>A4 PDF (110 səh.) ↓</a>
+          <a class="a2-pdf-btn" href="./pdf/Edebiyyat75_2026_2027_Tam_Kitab_Telefon.pdf" download>Telefon PDF ↓</a>
+          <a class="a2-pdf-btn" href="./pdf/Edebiyyat75_2026_2027_Tam_Kitab.docx" download>Word (.docx) ↓</a>
         </div>
       </div>
       ${resumeHtml}
@@ -487,7 +510,16 @@
         <div class="filter-row">${filters}</div>
       </div>
       <main class="toc-list">${groupsHtml}</main>
+      <footer class="ed-corner-bar">
+        <span>Aktiv mətn: <b>${state.edition === "classic" ? "Əvvəlki versiya (Arxiv)" : "Tam Kitab Nəşri (Yeni)"}</b></span>
+        <button class="ed-link-btn" id="btn-ed-corner" type="button">${state.edition === "classic" ? "Yeni nəşrə keç" : "Əvvəlki versiyaya keç"}</button>
+      </footer>
     `;
+
+    const $edCorner = document.getElementById("btn-ed-corner");
+    if ($edCorner) $edCorner.onclick = () => switchEdition(state.edition === "classic" ? "new" : "classic");
+    const $edTop = document.getElementById("btn-ed-top");
+    if ($edTop) $edTop.onclick = () => switchEdition("new");
 
     document.getElementById("btn-theme").onclick = () => {
       state.theme = state.theme === "dark" ? "light" : "dark";
@@ -518,8 +550,10 @@
     });
   }
 
-  function renderVisualsAfter(qId, secIdx) {
-    const items = (state.visuals[String(qId)] || []).filter((v) => v.afterSection === secIdx);
+  function renderVisualsAfter(qId, secIdx, totalSecs) {
+    const rawItems = state.visuals[String(qId)] || [];
+    const lastIdx = typeof totalSecs === "number" && totalSecs > 0 ? totalSecs - 1 : 99;
+    const items = rawItems.filter((v) => Math.min(v.afterSection, lastIdx) === secIdx);
     if (!items.length) return "";
     return items.map((v) => {
       if (v.type === "image") {
@@ -782,19 +816,26 @@
         ? (state.sizeMode === "norm" ? q.views.ez_norm : q.views.ez_ext)
         : (state.sizeMode === "norm" ? q.views.ac_norm : q.views.ac_ext);
 
-      const renderSecInner = (sec) => state.styleMode === "ez"
-        ? `<h2 class="sec-heading">${esc(sec.h)}</h2><ul class="sec-bullets">${sec.b.map((li) => `<li>${li}</li>`).join("")}</ul>`
-        : `<h2 class="sec-heading">${esc(sec.h)}</h2><p class="sec-para">${sec.p}</p>${sec.ul && sec.ul.length ? `<ul class="sec-bullets">${sec.ul.map((li) => `<li>${li}</li>`).join("")}</ul>` : ""}`;
+      const renderSecInner = (sec) => {
+        if (state.styleMode === "ez") {
+          return `<h2 class="sec-heading">${esc(sec.h)}</h2><ul class="sec-bullets">${sec.b.map((li) => `<li>${li}</li>`).join("")}</ul>`;
+        }
+        const parasHtml = (sec.ps && sec.ps.length)
+          ? sec.ps.map((p) => `<p class="sec-para">${p}</p>`).join("")
+          : `<p class="sec-para">${sec.p}</p>`;
+        const ulHtml = sec.ul && sec.ul.length ? `<ul class="sec-bullets">${sec.ul.map((li) => `<li>${li}</li>`).join("")}</ul>` : "";
+        return `<h2 class="sec-heading">${esc(sec.h)}</h2>${parasHtml}${ulHtml}`;
+      };
 
       if (usePrezi) {
         const stepsHtml = list.map((sec, idx) => `
           <section class="sec-block prezi-step" data-step="${idx}">
             ${renderSecInner(sec)}
-            <div class="prezi-inline-vis">${renderVisualsAfter(id, idx)}</div>
+            <div class="prezi-inline-vis">${renderVisualsAfter(id, idx, list.length)}</div>
           </section>`).join("");
 
         const slidesHtml = list.map((sec, idx) => {
-          const visHtml = renderVisualsAfter(id, idx) || renderVisualsAfter(id, 0);
+          const visHtml = renderVisualsAfter(id, idx, list.length) || renderVisualsAfter(id, 0, list.length);
           return `<div class="prezi-slide" data-slide="${idx}">${visHtml}</div>`;
         }).join("");
 
@@ -921,7 +962,7 @@
 
         <div class="lic-foot">
           <span>Mənbə: ${esc(q.source)}</span>
-          <span>Açıq versiya</span>
+          <button class="ed-inline-btn" id="btn-ed-foot" type="button">${state.edition === "classic" ? "Əvvəlki versiya · Yeni nəşrə keç" : "Əvvəlki versiya"}</button>
         </div>
       </article>
       </div>
@@ -981,6 +1022,9 @@
       saveJSON("read", Array.from(state.read));
       renderQuestion(id);
     };
+
+    const $edFoot = document.getElementById("btn-ed-foot");
+    if ($edFoot) $edFoot.onclick = () => switchEdition(state.edition === "classic" ? "new" : "classic");
 
     if (prevId) document.getElementById("btn-prev").onclick = () => { location.hash = goHref(prevId); };
     if (nextId) document.getElementById("btn-next").onclick = () => { location.hash = goHref(nextId); };
@@ -1094,10 +1138,18 @@
           ${state.deferredPrompt ? '<button id="btn-install" class="primary-btn" style="margin-bottom:12px;">Ana ekrana əlavə et</button>' : ""}
           <div class="step-box"><b>Android (Chrome):</b> Sağ üst menyu (⋮) → <b>"Ana ekrana əlavə et"</b> / <b>"Tətbiqi quraşdır"</b>.</div>
           <div class="step-box"><b>iPhone (Safari):</b> Aşağıdakı <b>Paylaş (↑)</b> düyməsi → <b>"Ana Ekrana Əlavə Et"</b> → <b>"Əlavə et"</b>.</div>
-          <div class="step-box"><b>Yeni Super-Asan A2 PDF Nəşri:</b> Bütün 75 sual tam sadə A2 gündəlik ingilis dili ilə yenidən yazılıb (orijinal versiyadan əlavə):
+          <div class="step-box"><b>Tam Kitab Nəşri (PDF &amp; Word):</b> Bütün 75 sual aydın, axıcı izah və tam faktlarla:
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
-              <a class="a2-pdf-btn primary" href="./pdf/Edebiyyat75_A2_SuperAsan_A4.pdf" download>A4 Çap PDF (90 səh.) ↓</a>
-              <a class="a2-pdf-btn" href="./pdf/Edebiyyat75_A2_SuperAsan_Telefon.pdf" download>Telefon PDF (207 səh.) ↓</a>
+              <a class="a2-pdf-btn primary" href="./pdf/Edebiyyat75_2026_2027_Tam_Kitab_A4.pdf" download>A4 PDF (110 səh.) ↓</a>
+              <a class="a2-pdf-btn" href="./pdf/Edebiyyat75_2026_2027_Tam_Kitab_Telefon.pdf" download>Telefon PDF ↓</a>
+              <a class="a2-pdf-btn" href="./pdf/Edebiyyat75_2026_2027_Tam_Kitab.docx" download>Word (.docx) ↓</a>
+            </div>
+          </div>
+          <div class="step-box"><b>Əvvəlki Nəşr (Arxiv):</b> Saytda oxunan əvvəlki qısa konspekt versiyasını buradan dəyişə və ya köhnə PDF-ləri yükləyə bilərsiniz:
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+              <button id="btn-ed-about" class="a2-pdf-btn" type="button">${state.edition === "classic" ? "Yeni Tam Kitab nəşrinə qayıt" : "Saytda əvvəlki versiyaya keç"}</button>
+              <a class="a2-pdf-btn" href="./pdf/Edebiyyat75_A2_SuperAsan_A4.pdf" download>Köhnə Qısa PDF (A4) ↓</a>
+              <a class="a2-pdf-btn" href="./pdf/Edebiyyat75_A2_SuperAsan_Telefon.pdf" download>Köhnə Qısa PDF (Tel) ↓</a>
             </div>
           </div>
           <p style="font-size:12.5px;color:var(--muted);margin-top:10px;">Versiya ${APP_VERSION} · Bütün 75/75 sual açıqdır</p>
@@ -1105,6 +1157,8 @@
         </div>
       </main>
     `;
+    const $edAbout = document.getElementById("btn-ed-about");
+    if ($edAbout) $edAbout.onclick = () => switchEdition(state.edition === "classic" ? "new" : "classic");
     document.getElementById("btn-theme").onclick = () => { state.theme = state.theme === "dark" ? "light" : "dark"; applyTheme(); renderAbout(); };
     const $inst = document.getElementById("btn-install");
     if ($inst) $inst.onclick = async () => {
@@ -1206,6 +1260,13 @@
       state.glossary = await glossR.json();
       if (visR && visR.ok) {
         try { state.visuals = await visR.json(); } catch {}
+      }
+      if (state.edition === "classic") {
+        try {
+          const clR = await fetch("./data/classic.json");
+          if (clR.ok) state.classic = await clR.json();
+          else state.edition = "new";
+        } catch { state.edition = "new"; }
       }
       await restoreUnlockIfSaved();
       window.addEventListener("hashchange", route);
