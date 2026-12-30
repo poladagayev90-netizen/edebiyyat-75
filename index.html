@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,700;1,7..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./app.css?v=22">
+  <link rel="stylesheet" href="./app.css?v=23">
 </head>
 <body>
   <!-- Festive Winter Splash -->
@@ -58,13 +58,27 @@
     </figure>
   </div>
 
+  <!-- One-time Welcome Nickname Modal -->
+  <div id="nick-modal" class="nick-modal" role="dialog" aria-modal="true" aria-labelledby="nick-title" hidden>
+    <div class="nick-card">
+      <div class="nick-kicker">ADU · ƏDƏBİYYAT 75</div>
+      <h2 id="nick-title" class="nick-title">Xoş gəldin! Sənə necə müraciət edək?</h2>
+      <p class="nick-sub">Sadəcə bir nickname yaz — oxunma irəliləyişin sənin üçün saxlanılsın.</p>
+      <form id="nick-form" class="nick-form">
+        <input id="nick-input" class="nick-input" type="text" maxlength="24" placeholder="Məs: leyla, ali07, reader…" autocomplete="off" spellcheck="false">
+        <button class="primary-btn nick-submit" type="submit">Başla</button>
+      </form>
+      <button id="nick-skip" class="nick-skip" type="button">İndi yox (keç)</button>
+    </div>
+  </div>
+
   <!-- SW Update Toast -->
   <div id="update-toast" class="update-toast" hidden>
     <span>Yeni versiya hazırdır</span>
     <button id="update-btn" type="button">Yenilə</button>
   </div>
 
-  <script src="./app.js?v=22" defer></script>
+  <script src="./app.js?v=23" defer></script>
   <script data-goatcounter="https://speaklab-adu.goatcounter.com/count" data-goatcounter-settings='{"no_onload":true}' async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

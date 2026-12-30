@@ -1920,3 +1920,97 @@ body.is-reading .snow-layer {
   cursor: pointer;
 }
 .lic-foot .ed-inline-btn:hover { color: var(--accent); }
+
+/* One-time Nickname Modal */
+.nick-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(20, 18, 15, 0.54);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: nickFade 180ms ease;
+}
+.nick-modal[hidden] { display: none; }
+@keyframes nickFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.nick-card {
+  width: 100%;
+  max-width: 380px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--accent);
+  border-radius: 14px;
+  padding: 24px 22px 18px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+  text-align: center;
+}
+.nick-kicker {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.nick-title {
+  font-family: var(--serif);
+  font-size: 20px;
+  line-height: 1.28;
+  margin-bottom: 7px;
+  color: var(--ink);
+}
+.nick-sub {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--soft);
+  margin-bottom: 16px;
+}
+.nick-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.nick-input {
+  width: 100%;
+  padding: 11px 13px;
+  border-radius: 9px;
+  border: 1.5px solid var(--rule);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 15px;
+  text-align: center;
+  outline: none;
+  transition: border-color 140ms ease;
+}
+.nick-input:focus { border-color: var(--accent); }
+.nick-submit { width: 100%; }
+.nick-skip {
+  margin-top: 11px;
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+  padding: 5px 10px;
+}
+.nick-skip:hover { color: var(--ink); text-decoration: underline; }
+.notrack-pill {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  background: var(--surface-soft);
+  border: 1px solid var(--rule);
+  color: var(--soft);
+}

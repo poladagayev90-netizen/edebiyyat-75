@@ -32,6 +32,10 @@
     glossary: {},
     visuals: {},
     edition: localStorage.getItem(PREFIX + "edition") || "new",     // new | classic
+    nick: localStorage.getItem(PREFIX + "nick") || "",
+    nickDone: localStorage.getItem(PREFIX + "nickDone") === "1",
+    notrack: localStorage.getItem(PREFIX + "notrack") === "1",
+    glossTracked: false,
     read: new Set(loadJSON("read", [])),
     last: Number(localStorage.getItem(PREFIX + "last") || 0),
     fontIdx: Number(localStorage.getItem(PREFIX + "font") || 1),
@@ -182,6 +186,7 @@
     }
     state.edition = (target === "classic" && state.classic) ? "classic" : "new";
     localStorage.setItem(PREFIX + "edition", state.edition);
+    if (state.edition === "classic") trackEvent("/edebiyyat-75/event/switch-classic", "Köhnə versiyaya keçid");
     route();
   }
 
@@ -477,8 +482,8 @@
         </div>
         <div class="prog-wrap">
           <div class="prog-meta">
-            <span><b>${doneCount} / 75</b> oxundu (${pct}%)</span>
-            <span>Bütün suallar açıqdır</span>
+            <span>${state.nick ? `<b>Salam, ${esc(state.nick)}</b> · ` : ""}<b>${doneCount} / 75</b> oxundu (${pct}%)</span>
+            <span>${state.notrack ? "İzlənmə bağlıdır" : "Bütün suallar açıqdır"}</span>
           </div>
           <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
         </div>
@@ -495,9 +500,9 @@
           <div class="a2-pdf-sub">Aydın, axıcı izah · Bütün faktlar tam qorunub · 75/75 keçidli</div>
         </div>
         <div class="a2-pdf-actions">
-          <a class="a2-pdf-btn primary" href="./pdf/Edebiyyat75_2026_2027_Tam_Kitab_A4.pdf" download>A4 PDF (110 səh.) ↓</a>
-          <a class="a2-pdf-btn" href="./pdf/Edebiyyat75_2026_2027_Tam_Kitab_Telefon.pdf" download>Telefon PDF ↓</a>
-          <a class="a2-pdf-btn" href="./pdf/Edebiyyat75_2026_2027_Tam_Kitab.docx" download>Word (.docx) ↓</a>
+          <a class="a2-pdf-btn primary" data-dl="tam-kitab-a4" href="./pdf/Edebiyyat75_2026_2027_Tam_Kitab_A4.pdf" download>A4 PDF (110 səh.) ↓</a>
+          <a class="a2-pdf-btn" data-dl="tam-kitab-telefon" href="./pdf/Edebiyyat75_2026_2027_Tam_Kitab_Telefon.pdf" download>Telefon PDF ↓</a>
+          <a class="a2-pdf-btn" data-dl="tam-kitab-word" href="./pdf/Edebiyyat75_2026_2027_Tam_Kitab.docx" download>Word (.docx) ↓</a>
         </div>
       </div>
       ${resumeHtml}
@@ -1017,8 +1022,13 @@
     });
 
     document.getElementById("btn-done").onclick = () => {
-      if (state.read.has(id)) state.read.delete(id);
-      else state.read.add(id);
+      if (state.read.has(id)) {
+        state.read.delete(id);
+      } else {
+        state.read.add(id);
+        const who = state.nick ? ` (${state.nick})` : "";
+        trackEvent("/edebiyyat-75/event/mark-read", `Oxudum ✓${who} #${String(id).padStart(2, "0")}`);
+      }
       saveJSON("read", Array.from(state.read));
       renderQuestion(id);
     };
@@ -1035,7 +1045,13 @@
       const sel = (window.getSelection() || "").toString().trim();
       const word = sel || extractWordAtPoint(e.clientX, e.clientY);
       const hit = lookupWord(word, q);
-      if (hit) showPopover(hit);
+      if (hit) {
+        showPopover(hit);
+        if (!state.glossTracked) {
+          state.glossTracked = true;
+          trackEvent("/edebiyyat-75/event/glossary-used", "Söz lüğəti istifadə olundu");
+        }
+      }
     });
 
     let lastTapTime = 0, lastTapX = 0, lastTapY = 0;
@@ -1046,7 +1062,13 @@
       if (now - lastTapTime < 340 && Math.abs(t.clientX - lastTapX) < 35 && Math.abs(t.clientY - lastTapY) < 35) {
         const word = extractWordAtPoint(t.clientX, t.clientY);
         const hit = lookupWord(word, q);
-        if (hit) showPopover(hit);
+        if (hit) {
+          showPopover(hit);
+          if (!state.glossTracked) {
+            state.glossTracked = true;
+            trackEvent("/edebiyyat-75/event/glossary-used", "Söz lüğəti istifadə olundu");
+          }
+        }
         lastTapTime = 0;
       } else {
         lastTapTime = now; lastTapX = t.clientX; lastTapY = t.clientY;
@@ -1140,19 +1162,20 @@
           <div class="step-box"><b>iPhone (Safari):</b> Aşağıdakı <b>Paylaş (↑)</b> düyməsi → <b>"Ana Ekrana Əlavə Et"</b> → <b>"Əlavə et"</b>.</div>
           <div class="step-box"><b>Tam Kitab Nəşri (PDF &amp; Word):</b> Bütün 75 sual aydın, axıcı izah və tam faktlarla:
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
-              <a class="a2-pdf-btn primary" href="./pdf/Edebiyyat75_2026_2027_Tam_Kitab_A4.pdf" download>A4 PDF (110 səh.) ↓</a>
-              <a class="a2-pdf-btn" href="./pdf/Edebiyyat75_2026_2027_Tam_Kitab_Telefon.pdf" download>Telefon PDF ↓</a>
-              <a class="a2-pdf-btn" href="./pdf/Edebiyyat75_2026_2027_Tam_Kitab.docx" download>Word (.docx) ↓</a>
+              <a class="a2-pdf-btn primary" data-dl="tam-kitab-a4" href="./pdf/Edebiyyat75_2026_2027_Tam_Kitab_A4.pdf" download>A4 PDF (110 səh.) ↓</a>
+              <a class="a2-pdf-btn" data-dl="tam-kitab-telefon" href="./pdf/Edebiyyat75_2026_2027_Tam_Kitab_Telefon.pdf" download>Telefon PDF ↓</a>
+              <a class="a2-pdf-btn" data-dl="tam-kitab-word" href="./pdf/Edebiyyat75_2026_2027_Tam_Kitab.docx" download>Word (.docx) ↓</a>
             </div>
           </div>
           <div class="step-box"><b>Əvvəlki Nəşr (Arxiv):</b> Saytda oxunan əvvəlki qısa konspekt versiyasını buradan dəyişə və ya köhnə PDF-ləri yükləyə bilərsiniz:
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
               <button id="btn-ed-about" class="a2-pdf-btn" type="button">${state.edition === "classic" ? "Yeni Tam Kitab nəşrinə qayıt" : "Saytda əvvəlki versiyaya keç"}</button>
-              <a class="a2-pdf-btn" href="./pdf/Edebiyyat75_A2_SuperAsan_A4.pdf" download>Köhnə Qısa PDF (A4) ↓</a>
-              <a class="a2-pdf-btn" href="./pdf/Edebiyyat75_A2_SuperAsan_Telefon.pdf" download>Köhnə Qısa PDF (Tel) ↓</a>
+              <a class="a2-pdf-btn" data-dl="kohne-a4" href="./pdf/Edebiyyat75_A2_SuperAsan_A4.pdf" download>Köhnə Qısa PDF (A4) ↓</a>
+              <a class="a2-pdf-btn" data-dl="kohne-telefon" href="./pdf/Edebiyyat75_A2_SuperAsan_Telefon.pdf" download>Köhnə Qısa PDF (Tel) ↓</a>
             </div>
           </div>
-          <p style="font-size:12.5px;color:var(--muted);margin-top:10px;">Versiya ${APP_VERSION} · Bütün 75/75 sual açıqdır</p>
+          ${state.notrack ? '<div class="notrack-pill">Admin rejimi: Bu cihaz statistikada sayılmır (?notrack=0 ilə aç)</div>' : ""}
+          <p style="font-size:12.5px;color:var(--muted);margin-top:10px;">Versiya ${APP_VERSION} · Bütün 75/75 sual açıqdır${state.nick ? ` · Nickname: <b>${esc(state.nick)}</b>` : ""}</p>
           <button id="btn-reset" class="secondary-btn" type="button">Oxunma irəliləyişini sıfırla</button>
         </div>
       </main>
@@ -1174,7 +1197,23 @@
     };
   }
 
+  function checkNoTrackParam() {
+    try {
+      const sp = new URLSearchParams(location.search);
+      if (sp.has("notrack")) {
+        const val = sp.get("notrack") !== "0";
+        state.notrack = val;
+        if (val) localStorage.setItem(PREFIX + "notrack", "1");
+        else localStorage.removeItem(PREFIX + "notrack");
+        sp.delete("notrack");
+        const cleanUrl = location.pathname + (sp.toString() ? "?" + sp.toString() : "") + location.hash;
+        history.replaceState(null, "", cleanUrl);
+      }
+    } catch {}
+  }
+
   function trackPage(path, title) {
+    if (state.notrack) return;
     let tries = 0;
     const send = () => {
       if (window.goatcounter && typeof window.goatcounter.count === "function") {
@@ -1186,6 +1225,75 @@
     };
     send();
   }
+
+  function trackEvent(path, title) {
+    if (state.notrack) return;
+    let tries = 0;
+    const send = () => {
+      if (window.goatcounter && typeof window.goatcounter.count === "function") {
+        try { window.goatcounter.count({ path, title: title || path, event: true }); } catch {}
+      } else if (tries < 20) {
+        tries++;
+        setTimeout(send, 200);
+      }
+    };
+    send();
+  }
+
+  function slugifyNick(raw) {
+    return normAZ(raw || "")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "")
+      .slice(0, 24) || "anon";
+  }
+
+  function maybeShowNicknameModal() {
+    // Track 1-time unique device ping even if user skips nickname
+    if (!state.notrack && !localStorage.getItem(PREFIX + "uPing")) {
+      localStorage.setItem(PREFIX + "uPing", "1");
+      trackEvent("/edebiyyat-75/event/unique-visitor", "Yeni unikal istifadəçi");
+    }
+    if (state.nickDone || state.notrack) return;
+    const $modal = document.getElementById("nick-modal");
+    const $form = document.getElementById("nick-form");
+    const $input = document.getElementById("nick-input");
+    const $skip = document.getElementById("nick-skip");
+    if (!$modal || !$form) return;
+
+    $modal.hidden = false;
+    setTimeout(() => { try { $input.focus(); } catch {} }, 120);
+
+    const finish = (rawNick) => {
+      const clean = (rawNick || "").trim().slice(0, 24);
+      state.nickDone = true;
+      localStorage.setItem(PREFIX + "nickDone", "1");
+      if (clean) {
+        state.nick = clean;
+        localStorage.setItem(PREFIX + "nick", clean);
+        const slug = slugifyNick(clean);
+        trackEvent(`/edebiyyat-75/nick/${slug}`, `Nickname: ${clean}`);
+      } else {
+        trackEvent("/edebiyyat-75/event/nick-skipped", "Nickname keçildi");
+      }
+      $modal.hidden = true;
+      route();
+    };
+
+    $form.onsubmit = (e) => {
+      e.preventDefault();
+      finish($input.value);
+    };
+    $skip.onclick = () => finish("");
+  }
+
+  // Global download click tracking (PDF / Word)
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("a[data-dl]");
+    if (!a) return;
+    const key = a.dataset.dl;
+    const who = state.nick ? ` (${state.nick})` : "";
+    trackEvent(`/edebiyyat-75/dl/${key}`, `Yükləmə: ${key}${who}`);
+  });
 
   function route() {
     const h = location.hash || "#/";
@@ -1243,6 +1351,7 @@
 
   async function init() {
     const t0 = Date.now();
+    checkNoTrackParam();
     applyTheme();
     applyFont();
     startSnow();
@@ -1271,6 +1380,7 @@
       await restoreUnlockIfSaved();
       window.addEventListener("hashchange", route);
       route();
+      setTimeout(maybeShowNicknameModal, 850);
     } catch (err) {
       $app.innerHTML = `<div class="empty-state">Məlumat yüklənərkən xəta baş verdi. Zəhmət olmasa səhifəni yeniləyin.</div>`;
     } finally {
