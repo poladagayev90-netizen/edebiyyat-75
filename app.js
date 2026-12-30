@@ -184,16 +184,27 @@
       }
     }
 
-    // Try exact + simple morphological stems in unified 344-term glossary
+    // Try exact + comprehensive morphological stems in unified 674-term offline glossary
     const candidates = [low];
     if (low.endsWith("ies") && low.length > 4) candidates.push(low.slice(0, -3) + "y");
+    if (low.endsWith("ied") && low.length > 4) candidates.push(low.slice(0, -3) + "y");
     if (low.endsWith("es") && low.length > 4) candidates.push(low.slice(0, -2));
     if (low.endsWith("s") && low.length > 3) candidates.push(low.slice(0, -1));
     if (low.endsWith("ed") && low.length > 4) { candidates.push(low.slice(0, -2)); candidates.push(low.slice(0, -1)); }
     if (low.endsWith("ing") && low.length > 5) { candidates.push(low.slice(0, -3)); candidates.push(low.slice(0, -3) + "e"); }
+    if (low.endsWith("ly") && low.length > 4) candidates.push(low.slice(0, -2));
+    if (low.endsWith("ness") && low.length > 6) candidates.push(low.slice(0, -4));
+    if (low.endsWith("er") && low.length > 4) { candidates.push(low.slice(0, -2)); candidates.push(low.slice(0, -1)); }
+    if (low.endsWith("est") && low.length > 5) { candidates.push(low.slice(0, -3)); candidates.push(low.slice(0, -2)); }
 
     for (const c of candidates) {
       if (state.glossary[c]) return state.glossary[c];
+    }
+
+    // Check localStorage cache of previously live-translated words
+    const cachedTr = localStorage.getItem(PREFIX + "tr:" + low);
+    if (cachedTr) {
+      return { t: cleaned, az: cachedTr, exam: false, live: true };
     }
 
     // Multi-word glossary fallback
@@ -202,17 +213,44 @@
         return state.glossary[k];
       }
     }
-    return { t: cleaned, az: "Lüğətdə ayrıca qeyd yoxdur — yuxarıdakı səs düyməsi ilə ingiliscə tələffüzünü dinləyə bilərsiniz.", exam: false };
+    return { t: cleaned, az: "Tərcümə olunur…", exam: false, needsFetch: true, key: low };
   }
 
   let currentSpokenWord = "";
+  let activeLookupId = 0;
   function showPopover(entry) {
     if (!entry) return;
     currentSpokenWord = entry.t;
     $popWord.textContent = entry.t;
     $popDef.textContent = entry.az;
     $popBadge.hidden = !entry.exam;
+    if (entry.exam) $popBadge.textContent = "İmtahan termini";
     $pop.hidden = false;
+
+    if (entry.needsFetch) {
+      const reqId = ++activeLookupId;
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 4000);
+      fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(entry.t)}&langpair=en|az`, { signal: ctrl.signal })
+        .then((r) => r.json())
+        .then((data) => {
+          clearTimeout(timer);
+          if (reqId !== activeLookupId) return;
+          const tr = (data && data.responseData && data.responseData.translatedText || "").trim();
+          if (tr && tr.toLowerCase() !== entry.t.toLowerCase() && !tr.includes("MYMEMORY WARNING")) {
+            const cleanTr = tr.replace(/\.$/, "");
+            try { localStorage.setItem(PREFIX + "tr:" + entry.key, cleanTr); } catch {}
+            $popDef.textContent = cleanTr;
+          } else {
+            $popDef.textContent = "Bu söz üçün əlavə qeyd tapılmadı — yuxarıdakı səs düyməsi ilə tələffüzünü dinləyə bilərsiniz.";
+          }
+        })
+        .catch(() => {
+          clearTimeout(timer);
+          if (reqId !== activeLookupId) return;
+          $popDef.textContent = "Oflayn rejimdə bu sözün tərcüməsi yoxdur — internetə qoşulanda avtomatik tərcümə olunacaq.";
+        });
+    }
   }
   function hidePopover() { $pop.hidden = true; }
 
